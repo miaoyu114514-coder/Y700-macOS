@@ -78,6 +78,11 @@ void osObjectRelease(void *obj)
     __asm__("__ZNK8OSObject7releaseEv");
 }
 
+#ifdef Y700_REFRESH_HOST_TEST
+uint32_t rd32(uintptr_t addr);
+void wr32(uintptr_t addr, uint32_t v);
+inline void dsb() {}
+#else
 inline uint32_t rd32(uintptr_t addr) {
     uint32_t v;
     __asm__ volatile("ldr %w0, [%1]" : "=r"(v) : "r"(addr) : "memory");
@@ -91,6 +96,7 @@ inline void wr32(uintptr_t addr, uint32_t v) {
 inline void dsb() {
     __asm__ volatile("dsb sy" : : : "memory");
 }
+#endif
 
 uint64_t nowUs() {
     uint64_t ns = 0;
@@ -135,6 +141,17 @@ bool ensureMapped() {
     return true;
 }
 
+// The two DSI controllers and both display interfaces must agree before
+// NativeGopDisplay publishes a successful timing change.
+bool timingMatches(const y700refresh::HardwareMode &m) {
+    for (unsigned i = 0; i < 2; ++i) {
+        if (rd32(gRegs.intf[i] + kIntfVsyncPeriod) != m.intfVsyncPeriod() ||
+            rd32(gRegs.intf[i] + kIntfHsyncCtl) != m.intfHsyncCtl() ||
+            rd32(gRegs.dsi[i] + kDsiTotal) != m.dsiTotal()) return false;
+    }
+    return true;
+}
+
 IOReturn applyRefreshHz(uint32_t hz) {
     const y700refresh::HardwareMode *m = y700refresh::findByHz(hz);
     if (!m) {
@@ -168,9 +185,8 @@ IOReturn applyRefreshHz(uint32_t hz) {
     }
 
     // If hardware already matches the target timing, just record and return success.
-    const uint32_t curPeriod = rd32(gRegs.intf[0] + kIntfVsyncPeriod);
-    const uint32_t curDsiTotal = rd32(gRegs.dsi[0] + kDsiTotal);
-    if (curPeriod == m->intfVsyncPeriod() && curDsiTotal == m->dsiTotal()) {
+    if (gRegs.currentHz && !(rd32(gRegs.ctl0 + kCtlFlush) & kCtlFlushIntfPeriph) &&
+        timingMatches(*m)) {
         gRegs.currentHz = hz;
         IOLockUnlock(lock);
         return kIOReturnSuccess;
@@ -184,6 +200,11 @@ IOReturn applyRefreshHz(uint32_t hz) {
         IODelay(200);
     }
 
+    if (rd32(gRegs.ctl0 + kCtlFlush)) {
+        IOLockUnlock(lock);
+        return kIOReturnNotReady;
+    }
+
     // 2. Wait for a safe active-scanout window (lines 120..2500) so all DSI + INTF writes
     //    complete well before VFP/VSync (avoiding mid-blanking races). Bounded at 20 ms.
     const uint32_t startLine = rd32(gRegs.intf[0] + kIntfLineCount);
@@ -192,6 +213,11 @@ IOReturn applyRefreshHz(uint32_t hz) {
         curLine = rd32(gRegs.intf[0] + kIntfLineCount);
         if (curLine >= 120u && curLine <= 2500u) break;
         IODelay(50);
+    }
+
+    if (curLine < 120u || curLine > 2500u) {
+        IOLockUnlock(lock);
+        return kIOReturnNotReady;
     }
 
     // 3. Program DSI0 & DSI1 double-buffered video timing shadow (matches msm_drm.ko
@@ -253,7 +279,7 @@ IOReturn applyRefreshHz(uint32_t hz) {
     // 7. Ensure at least one VSync edge has passed before clearing DSI_VIDEO_TIMING_DB_MODE
     //    (mirrors msm_drm.ko dsi_conn_post_kickoff -> dsi_ctrl_timing_db_update(false)).
     uint32_t frameAfter = rd32(gRegs.intf[0] + kIntfFrameCount);
-    for (unsigned i = 0; i < 40 && frameAfter == frameBefore; ++i) {
+    for (unsigned i = 0; i < 80 && frameAfter == frameBefore; ++i) {
         IODelay(250);
         frameAfter = rd32(gRegs.intf[0] + kIntfFrameCount);
     }
@@ -265,18 +291,21 @@ IOReturn applyRefreshHz(uint32_t hz) {
     const uint32_t rbPeriod = rd32(gRegs.intf[0] + kIntfVsyncPeriod);
     const uint32_t rbDsiTot = rd32(gRegs.dsi[0] + kDsiTotal);
     const uint32_t elapsedUs = static_cast<uint32_t>(nowUs() - t0);
-    gRegs.currentHz = hz;
+    const bool applied = latched && frameAfter != frameBefore && timingMatches(*m);
+    // After a failed latch the shadow registers alone cannot prove scanout.
+    // The next request must commit a fresh transaction.
+    gRegs.currentHz = applied ? hz : 0;
 
     IOLockUnlock(lock);
 
     IOLog("Y700RefreshDPU: %u Hz latched=%u %u us line=%u frame=%u->%u period=%08x dsi=%08x pfetch=%08x\n",
           hz, unsigned(latched), elapsedUs, curLine, frameBefore, frameAfter, rbPeriod, rbDsiTot, progFetch);
-    return kIOReturnSuccess;
+    return applied ? kIOReturnSuccess : kIOReturnNotReady;
 }
 
 } // namespace
 
-// Hook replacing Sm8750Dpu::callPlatformFunction's call to sm8750dpu::vsyncFunction (PC 0xb48).
+// The caller is Sm8750Dpu::callPlatformFunction in the selected build.
 extern "C" bool y700_dpu_vsync_or_refresh(const void *name, void *p1, IOReturn *result) {
     if (name && osSymbolIsEqualTo(name, "Sm8750DpuSetRefreshHz")) {
         const uint32_t hz = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p1));

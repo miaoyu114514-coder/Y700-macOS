@@ -1,10 +1,10 @@
 # Y700 TB322FU 构建说明
 
-本项目在上游 v0.14.0 的基础上适配 TB322FU。完整移植需要本地固件、匹配的 arm64e 对象和 macOS 构建输入。只想检查逻辑或构建键盘，可以跳过系统构建部分。
+本项目先用 v0.14.0 构建 TB322FU 板级基线，再用 v0.15.0 构建 TurnipMetal 版本。完整移植需要本地固件、匹配的 arm64e 对象和 macOS 构建输入。只想检查逻辑或构建键盘，可以跳过系统构建部分。
 
 ## 不连接平板即可运行的检查
 
-在 Linux 或 WSL 中进入仓库根目录。准备 Python 3.11 或更新版本、Clang、GCC、G++、UBSan 运行库和 Bash。使用 Git 克隆仓库，保留可执行位与 LF 换行。构建工具会在源码目录运行 `git ls-files`，因此需要保留 .git。
+在 Linux 或 WSL 中进入仓库根目录。准备 Python 3.11 或更新版本、Clang、GCC、支持 C++20 的 G++、UBSan 运行库和 Bash。使用 Git 克隆仓库，保留可执行位与 LF 换行。构建工具会在源码目录运行 `git ls-files`，因此需要保留 .git。
 
 ```sh
 bash check.sh
@@ -49,16 +49,16 @@ python3 prepare_vendor.py /path/to/onepluspad-2pro-macos
 4. `bash y700_dual/build.sh` 在 `/root/y700-combined` 生成含触摸及双 USB-C 适配的基线，执行 USB 模型和触摸坐标检查。
 5. 准备好上述本地输入后，运行 `python3 -B y700_sdhc/build.py --check` 编译驱动并检查对象布局。更新过 USB 角色切换代码后，务必先重新执行第 4 步，以免复用旧对象。
 
-## 组合构建
+## v0.14.0 板级基线
 
-最后三个入口共用 [firmware.py](y700_status/firmware.py)。任选一个即可，无需按顺序生成前一版镜像。加 `--check` 时只检查驱动，跳过桌面程序及系统打包。完整构建另需匹配的 SDK、LLVM 18、ASan 运行库和基础构建产出的桌面卷、工具及程序。请把环境变量设到自己有权使用的本地 SDK 根目录。
+下表最后三个入口共用 [firmware.py](y700_status/firmware.py)。只构建旧版时可选其中一个。继续构建 TurnipMetal 时请运行最后一项，并保留中间产物。加 `--check` 时只检查驱动，跳过桌面程序及系统打包。完整构建另需匹配的 SDK、LLVM 18、ASan 运行库和基础构建产出的桌面卷、工具及程序。请把环境变量设到自己有权使用的本地 SDK 根目录。
 
 | 入口 | 包含功能 |
 | --- | --- |
 | `y700_input/build_input.py` | 原有音频、背光、显示、触摸、双 USB 和音量键 |
 | `y700_status/firmware.py` | 加入电源键、原生键盘、旋转服务和菜单栏应用 |
 | `y700_refresh/build.py` | 再加入四档刷新率 |
-| `y700_sdhc/build.py` | 全部功能，含 TF 卡、s2idle、小组件锁状态修复、双麦克风、手电筒和传感器 |
+| `y700_sdhc/build.py` | 新版所需的完整板级基线，含 TF 卡、s2idle、小组件锁状态修复、双麦克风、手电筒和传感器 |
 
 ```sh
 export Y700_DARWIN_HEADERS=/path/to/iPhoneOS16.5.xnu.sdk
@@ -70,6 +70,29 @@ python3 -B y700_sdhc/build.py
 `Y700_STAGE` 是组合构建的临时目录。最终的 `BOOT.BIN` 在所选入口所在目录的 `candidate/` 下。该文件依赖匹配的系统卷和引导配置，不能作为整分区镜像写入。在本地从零制作系统时，账户模板仍默认要求非空密码。只有新镜像配方显式设置 `allow_empty_password = true` 和 `password = ""` 才会使用空密码。任何能接触设备的人都可以登录空密码账号，请勿在共享设备上这样设置。
 
 这些脚本依赖特定预编译对象和启动文件布局。已在具备上述本地输入的环境中验证最后的驱动重建和打包，未在一台空白机器上从零走完整个系统构建。源码版移除了依赖开发机具体文件簇的增量刷写流程。构建产物只在本地使用，请遵守 [上游分发说明](NOTICE)。
+
+## TurnipMetal v0.15.0
+
+先在同一环境完成上面的 `y700_sdhc/build.py` 构建，保留 `Y700_STAGE`、`/root/y700-build` 和 `y700_sdhc/candidate/BOOT.BIN`。使用 Python 3.12、zstd、LLVM 18、支持 C++23 的 G++、ASan 和 UBSan。此阶段不需要连接平板。
+
+在仓库根目录检出[上游 v0.15.0](https://github.com/yzddmr6/onepluspad-2pro-macos/tree/c5dee36fa8637bc6b558168fc0609f5ae8750547)。已有独立检出时可直接设置 `Y700_UPSTREAM` 指向该目录。请保持上游源码原样，保留原来的 `y700-macos/` 目录。
+
+```sh
+git clone --branch v0.15.0 --depth 1 https://github.com/yzddmr6/onepluspad-2pro-macos.git inputs/upstream-v015
+```
+
+从[上游 v0.15.0 发布页](https://github.com/yzddmr6/onepluspad-2pro-macos/releases/tag/v0.15.0) 取得 `erhai-prebuilt-kernel.tar.zst` 和 `erhai-prebuilt-userland.tar.zst`，放在 `inputs/prebuilt/v0.15.0/`。构建脚本校验提交和两份归档的 SHA-256。之后可离线执行以下步骤。
+
+```sh
+python3 -B y700_metal/stage.py
+python3 -B y700_metal/link.py
+python3 -B y700_metal/pack.py
+bash y700_metal/check.sh
+```
+
+`Y700_METAL_STAGE` 默认为 `$Y700_STAGE/metal-v015`，用于存放独立构建产物。可为它指定新的空目录。脚本从基线配方读取本机 ZAP 固件，从系统盘模板继承逻辑容量。输出为 `y700_metal/candidate/BOOT.BIN`、摘要和构建清单。默认关闭 USB 调试终端与电脑模拟 HID。此文件只对应生成它的启动链和磁盘布局，不能当作分区镜像使用。
+
+[验证说明](y700_metal/README.md) 列出了实机与主机测试的覆盖范围。日常开发可用根目录的 `bash check.sh` 检查时序和切换逻辑，不需要上游预编译归档。
 
 ## 传感器配置
 

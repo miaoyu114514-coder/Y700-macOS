@@ -1,0 +1,73 @@
+CURRENT: 1520x952 (px 3040x1904) @ 60.00 Hz ioID=11 flags=0x2000003
+SWITCH 90.00 Hz -> begin=0 cfg=0 complete=0
+CG 90.000 Hz, ioMode=10, sleep=0
+nominal=266667/24000000
+CV callbacks=360 over 3.988893s, average=90.000 Hz, period=11.111125 ms
+      "DPTimingModeId" = 1002
+      "Y700ActiveRefreshHz" = 90
+      "sm8750-dpu-late-latches" = 0
+      "sm8750-dpu-decode-errors" = 0
+      "sm8750-dpu-underruns" = 0
+      "sm8750-dpu-latch-timeouts" = 0
+* 1520x952 pixels 3040x1904 90 Hz
+SWITCH 120.00 Hz -> begin=0 cfg=0 complete=0
+CG 120.000 Hz, ioMode=9, sleep=0
+nominal=200000/24000000
+CV callbacks=480 over 3.991623s, average=120.001 Hz, period=8.333333 ms
+      "DPTimingModeId" = 1000
+      "Y700ActiveRefreshHz" = 120
+      "sm8750-dpu-late-latches" = 0
+      "sm8750-dpu-decode-errors" = 0
+      "sm8750-dpu-underruns" = 0
+      "sm8750-dpu-latch-timeouts" = 0
+* 1520x952 pixels 3040x1904 120 Hz
+* 1520x952 pixels 3040x1904 120 Hz
+      "frames-flipped" = 1177
+      "frames-copied" = 0
+      "frames-shown" = 1177
+shown=477 elapsed=4.004268 driver_fps=119.123
+steps 1095 dt 6507
+      "frames-flipped" = 1951
+      "frames-copied" = 0
+      "frames-shown" = 1951
+* 1520x952 pixels 3040x1904 120 Hz
+      "frames-flipped" = 1951
+      "frames-copied" = 0
+      "frames-shown" = 1951
+shown=479 elapsed=4.000755 driver_fps=119.727
+steps 1095 dt 6508
+      "frames-flipped" = 2727
+      "frames-copied" = 0
+      "frames-shown" = 2727
+* 1520x952 pixels 3040x1904 120 Hz
+      "frames-flipped" = 2727
+      "frames-copied" = 0
+      "frames-shown" = 2727
+shown=479 elapsed=4.003020 driver_fps=119.660
+steps 1093 dt 6500
+      "frames-flipped" = 3502
+      "frames-copied" = 0
+      "frames-shown" = 3502
+* 1520x952 pixels 3040x1904 120 Hz
+SWITCH 165.00 Hz -> begin=0 cfg=0 complete=0
+CG 165.000 Hz, ioMode=8, sleep=0
+nominal=145455/24000000
+CV callbacks=660 over 3.993670s, average=165.011 Hz, period=6.060625 ms
+      "DPTimingModeId" = 1003
+      "Y700ActiveRefreshHz" = 165
+      "sm8750-dpu-late-latches" = 0
+      "sm8750-dpu-decode-errors" = 0
+      "sm8750-dpu-underruns" = 0
+      "sm8750-dpu-latch-timeouts" = 0
+* 1520x952 pixels 3040x1904 165 Hz
+SWITCH 60.00 Hz -> begin=0 cfg=0 complete=0
+CG 60.000 Hz, ioMode=11, sleep=0
+nominal=400000/24000000
+CV callbacks=240 over 3.984214s, average=59.987 Hz, period=16.666667 ms
+      "DPTimingModeId" = 1001
+      "Y700ActiveRefreshHz" = 60
+      "sm8750-dpu-late-latches" = 0
+      "sm8750-dpu-decode-errors" = 0
+      "sm8750-dpu-underruns" = 0
+      "sm8750-dpu-latch-timeouts" = 0
+* 1520x952 pixels 3040x1904 60 Hz

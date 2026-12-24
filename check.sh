@@ -12,7 +12,7 @@ python3 - "$tmp" <<'PY'
 import ast, json, pathlib, statistics, sys
 tmp = pathlib.Path(sys.argv[1])
 for folder in ('.','analysis_y700','y700_input','y700_display','y700_dual','y700_av','Y700Keyboard',
-               'y700_power','y700_native','y700_builtin','y700_status','y700_refresh','y700_sdhc'):
+               'y700_power','y700_native','y700_builtin','y700_status','y700_refresh','y700_sdhc','y700_metal'):
     for src in pathlib.Path(folder).glob('*.py'):
         ast.parse(src.read_text(), filename=str(src))
 sys.path.insert(0, 'y700_dual')
@@ -45,6 +45,8 @@ for test in y700_native/test.cpp y700_native/test_integration.cpp y700_builtin/t
 done
 "${cpp[@]}" y700_refresh/test_refresh.cpp -o "$tmp/refresh"
 "$tmp/refresh"
+"${cpp[@]}" -std=c++20 -Iy700_refresh y700_metal/test_modes.cpp -o "$tmp/modes"
+"$tmp/modes"
 "${cpp[@]}" y700_sdhc/test_sdhc.cpp -o "$tmp/sdhc"
 "$tmp/sdhc"
 "${cpp[@]}" y700_sdhc/test_aks.cpp y700_sdhc/aks_unlock.cpp -o "$tmp/aks"

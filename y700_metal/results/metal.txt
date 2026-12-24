@@ -1,0 +1,26 @@
+TurnipMetal open=4133 result=0x0 status=open
+      "frames-flipped" = 3662
+      "frames-shown-definition" = "distinct content: DPU target latched or completed framebuffer copy; not full panel scan"
+      "frames-copied" = 0
+      "frames-shown" = 3662
+* 1520x952 pixels 3040x1904 60 Hz
+0.15.0
+commit=c5dee36fa863
+METAL-PROBE framework loaded=/System/Library/Extensions/TurnipMetal.bundle/Contents/MacOS/TurnipMetal
+METAL-PROBE device name=Qualcomm Adreno 830 class=AdrenoDevice hasPort=1
+METAL-PROBE surface-sync result=PASS bad-rounds=0/8 hash=760c4c2d216e6573 expected=760c4c2d216e6573
+METAL-PROBE tg-barrier result=PASS bad-cases=0/22
+METAL-PROBE pass-hazard result=PASS bad-cases=0/4
+      "frames-flipped" = 3662
+      "frames-copied" = 0
+      "DPTimingModeId" = 1001
+      "Y700ActiveRefreshHz" = 60
+      "sm8750-dpu-refused-stores" = 0
+      "sm8750-dpu-b1b" = "step 4 serving"
+      "sm8750-dpu-late-latches" = 0
+      "sm8750-dpu-decode-errors" = 0
+      "sm8750-dpu-underruns" = 0
+      "sm8750-dpu-cursor-ready" = Yes
+      "sm8750-dpu-latch-timeouts" = 0
+58fcd254e0bb24d13e675b7852644fc80c67d210d982a622345386fe05c4040b  /System/Library/Extensions/TurnipMetal.bundle/Contents/MacOS/TurnipMetal
+f6562328ed68dc2784a3c08f564d678b021994e46e3d25af24dacad757e5f0e5  /System/Library/Extensions/TurnipMetal.bundle/Contents/Resources/libAdrenoCompiler.dylib
