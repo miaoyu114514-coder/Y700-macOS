@@ -71,6 +71,7 @@ def run(lane):
                 "--display-report", report, "--expected-sha256", expected, "--json"],
                cwd=ROOT/"UniToolKit", check=True)
     elif lane == "chain":
+        test("test_adsp_abi.py")
         test("test_stage_inventory.py")
         test("test_target_object.py")
         test("test_driver_contract_gate.py", system)

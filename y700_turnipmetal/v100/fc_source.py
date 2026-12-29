@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
+import adsp_abi
 import stage_inventory as inv
 HERE=Path(__file__).resolve().parent
 PINS=tomllib.loads((HERE/'inputs.toml').read_text())
@@ -30,7 +31,10 @@ def verify(root,expected,commit,require_mesa=False):
     if type(record.get('mesa_headers')) is not bool or record!=base(commit,record['mesa_headers'],record.get('generic_sha256'),record.get('display_sha256')):
         raise ValueError('FC paired source identity or pin mismatch')
     inv.verify(root/'generic',record['generic_sha256']);inv.verify(root/'display',record['display_sha256'])
-    if json.loads((root/'generic/candidate.json').read_bytes())['inputs']!=PINS:raise ValueError('generic pins mismatch')
+    candidate=json.loads((root/'generic/candidate.json').read_bytes())
+    if candidate['inputs']!=PINS:raise ValueError('generic pins mismatch')
+    if candidate.get('fc_adsp_26C91') != adsp_abi.source_record(root/'generic/soc'):
+        raise ValueError('missing or mismatched 26C91 ADSP source and board header')
     d=root/'display'
     for path in DISPLAY:
         if not (d/path).is_file():raise ValueError('missing generated FC display source: '+path)

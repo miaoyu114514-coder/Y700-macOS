@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import tempfile
 from unittest.mock import patch
+import adsp_abi
 import fc_chain as c
 import fc_source as f
 import stage_inventory as inv
@@ -32,6 +33,21 @@ def exercise(root,h,commit,turnipmetal,fixture,d):
     # A complete real paired tree is required; not the generic fragment.
     reject('generic-only',lambda:f.verify(root/'generic',bind['generic_sha256'],commit,True))
     reject('wrong reviewed commit',lambda:f.verify(root,h,'0'*40,True))
+    # A fresh inventory alone cannot distinguish two ABI revisions with
+    # the same C symbol. Reproduce the bad mix with the real legacy caller.
+    stale=d/'legacy-adsp';shutil.copytree(root,stale,symlinks=True)
+    generic=stale/'generic'
+    caller=generic/'soc'/adsp_abi.SOURCE
+    shutil.copyfile(adsp_abi.ROOT/'y700-macos'/adsp_abi.SOURCE,caller)
+    record=json.loads((generic/'candidate.json').read_bytes())
+    record['fc_adsp_26C91'][str(adsp_abi.SOURCE)]=c.digest(caller)
+    write(generic/'candidate.json',record)
+    (generic/inv.NAME).unlink()
+    record=json.loads((stale/f.NAME).read_bytes())
+    record['generic_sha256'],_=inv.seal(generic)
+    write(stale/f.NAME,record)
+    (stale/inv.NAME).unlink();fresh,_=inv.seal(stale)
+    reject('resealed two-argument RPMh caller',lambda:f.verify(stale,fresh,commit,True))
     test=d/'mixed-source';shutil.copytree(root,test,symlinks=True)
     path=test/'display/dp/drivers/soc/dp/DpRelock.h';path.write_text(path.read_text()+'\n// fixture only\n')
     reject('mutated display',lambda:f.verify(test,h,commit,True))

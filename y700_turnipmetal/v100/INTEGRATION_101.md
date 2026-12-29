@@ -16,6 +16,14 @@
 | 前摄 | 主路径使用校准后的 S5KJNS / GC08A8 源码，旧 SoC 用例保留在 camera_reference。前摄已交付帧后只允许一次额外的 100 ms 等待。保留原 DMA 目标，超时后隔离映射并单独关闭前摄，不释放接收侧资源。校准只读当前会话快照。 | [Elden f09cba5](https://github.com/chenyuhao0628/legion-y700-gen4-macos/commit/f09cba5) · [8 项场景](camera-wake.cpp) · `--camera-out` |
 | 机内更新 | 更新及回退核对 APFS 根卷对应的 NativeRamBlock 整盘、ESP 驱动容量和包内 Data 种子。预检可核对扫描描述，校准只写新副本。 | [Elden 9778fb9](https://github.com/chenyuhao0628/legion-y700-gen4-macos/commit/9778fb9) · [本机命令和限制](../../y700_ota/README.md) |
 
+## RPMh 实机复核
+
+一加 1.0.1 的 [Sm8750Adsp.cpp](https://github.com/yzddmr6/onepluspad-2pro-macos/blob/c19de4b5e850b762a1ce3d471b4d2b8133ddfad8/drivers/soc/power/Sm8750Power/Sm8750Adsp.cpp#L1263-L1285) 调用 `sm8750_rpmh_proxy_arc(voter, addr, level)`。旧接口只接收地址和档位，撤销值为 `UINT32_MAX`。两版的 C 符号同名，链接成功仍可能传错参数。实测旧对象把档位送入地址参数，三个活动命令通道全部被占用，GPU 在 S1 上电失败，Wi-Fi 在步骤 202 停止，WindowServer 无法启用 Metal 合成。
+
+[预编译适配](adsp_abi.py)使用新版调用方，只将 ADSP 镜像上限从 `0x05080000` 调整为本机的 `0x03a80000`，基址仍是 `0x9ee00000`。在配套对象中检查 8 个调用点，确认 SoCCP 投票方为 51，地址使用第二个参数，两个申请点传入档位，六个撤销点传入 0。详见[构建步骤](../../BUILD.md#26c91-的-rpmh-兼容修复)。
+
+在一台国行 Y700 第四代的 26C91 系统上，仅修订启动文件中的内核集合后，GPU 完成 S0 至 S10 初始化，Wi-Fi 正常。Adreno 830 通过 8 轮表面同步、22 个线程组同步用例和 4 个跨渲染阶段用例。120 Hz 档位下，窗口移动测试约 117.6 FPS，未记录显示欠载或锁存超时。启动后的账户迁移等待与 GPU 上电故障分开处理。这组实测不覆盖独立 DP 外屏或全新安装，不包含任何设备镜像。
+
 ## 从干净的 1.0.1 分支复验
 
 [公开 CI](../../y700_ci/README.md) 包含历史 TM03、TM100 生成树、显示和主机回归。源码检出需保留历史提交 `7fd1e81`。完整 CI 还核对自 `e43bd75` 以来的用例登记，并对照上游显示、面板白点和竖屏编码。以下命令均在仓库根目录执行，输出目录每次取新路径。

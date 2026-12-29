@@ -10,6 +10,7 @@ bash -n build_y700_boot.sh
 bash -n y700_dual/build.sh
 python3 -B y700_peripherals/test_release.py
 python3 -B y700_peripherals/usb_accessories.py
+python3 -B y700_turnipmetal/v100/test_adsp_abi.py
 python3 - "$tmp" <<'PY'
 import ast, json, pathlib, statistics, sys
 tmp = pathlib.Path(sys.argv[1])

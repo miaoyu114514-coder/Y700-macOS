@@ -120,6 +120,7 @@ aggregate = "python3 -Bu y700_ci/tm100.py aggregate"
 "tm03.legacy-metal" = ["y700_metal/test_upstream.py", "y700_metal/stage.py"]
 "tm100.chain" = [
     "y700_turnipmetal/v100/",
+    "y700_turnipmetal/v100/test_adsp_abi.py",
     "y700_turnipmetal/v100/test_fc_chain.py", "y700_turnipmetal/v100/test_driver_contract_gate.py",
     "y700_turnipmetal/v100/test_stage_inventory.py", "y700_turnipmetal/v100/test_target_object.py",
     "y700_turnipmetal/v100/test_bundle.py"

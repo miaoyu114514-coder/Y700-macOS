@@ -21,6 +21,25 @@ python3 -Bu y700_turnipmetal/lab.py "${inputs[@]}" "${board[@]}" --fc-source-roo
 
 S 为一加 v1.0.1，T 为配套 TurnipMetal，M 为 Mesa。L 和 E 按[板级参考清单](y700_ci/baseline.toml)分别使用一加 v0.15.0 和 elden。输出路径每次使用新目录。生成源码要求本地修改已提交。Linux 主机可用 `Y700_HOST_CXX=clang++` 选择本地 Clang，需要安装对应版本的 ASan 和 UBSan 运行库。依赖 Apple 框架的显示测试仍需在 Mac 上执行。
 
+## 26C91 的 RPMh 兼容修复
+
+TM100 导出源码时，从固定的一加 1.0.1 提交取出 `Sm8750Adsp.cpp`，按 [Y700 板表](y700-macos/boards/erhai/board.toml)生成同目录的 `ErhaiAdspBoard.h`。两份文件的摘要写入 `candidate.json` 的 `fc_adsp_26C91`。旧导出目录需要重新生成。不要混用 26C62 的 ADSP 对象。
+
+如果复用预编译对象，在**完成驱动暂存后、生成内核集合前**运行以下命令。使用独立的构建副本，保留上游原件。脚本使用 Python 3.11+、`llvm-nm` 和 `llvm-objdump`，可通过 `LLVM_NM` 和 `LLVM_OBJDUMP` 指定工具路径。
+
+- `PREBUILT` 指向已解包的一加 v1.0.1 原始预编译目录，其中有 `native-kexts/ErhaiAdsp/`。
+- `BUILD` 指向待链接的 26C91 工作副本，其中有 `builder/out/k27/kernel.macho`、`native-kexts/` 和 `persistent-kexts/`。
+
+```bash
+patcher=y700_turnipmetal/v100/adsp_abi.py
+python3 -B "$patcher" --prebuilt "$PREBUILT" --build "$BUILD" --apply
+python3 -B "$patcher" --prebuilt "$PREBUILT" --build "$BUILD"
+```
+
+第一条命令只替换工作副本中的 `native-kexts/ErhaiAdsp/Sm8750Adsp.o`。第二条命令只核验。遇到内核、板表、对象来源、依赖或调用约定不匹配时停止。修正后须重新链接内核集合并重新打包启动文件。已有的 BOOT.BIN 不会自动更新。脚本不连接设备。
+
+无目标文件时，可以运行 `python3 -B y700_turnipmetal/v100/test_adsp_abi.py` 检查板表和错误输入处理。真机结果及适用边界见 [RPMh 实机复核](y700_turnipmetal/v100/INTEGRATION_101.md#rpmh-实机复核)。
+
 ## 历史候选和早期板级基线
 
 国行 **TB322FC** 请使用 [TurnipMetal 03 空目录重建](y700_build/README.md)、[03 离线验收](y700_turnipmetal/RECOVERY-03.md)、[PowerKit 05](y700_powerkit/README.md) 和[外设候选](y700_turnipmetal/PORTS.md)。[公开主机测试](y700_ci/README.md)不需要厂包和系统镜像。

@@ -11,6 +11,7 @@ import shutil
 import subprocess as sp
 import tarfile
 import tomllib
+import adsp_abi
 import stage_inventory
 import strictlog
 
@@ -22,6 +23,8 @@ A = G / 'Sm8750Gpu/adreno830'
 B = Path('drivers/board/erhai/gpu')
 SYSTEM = ('LICENSE', 'LICENSES', 'NOTICE', 'pins/turnipmetal.lock.toml', 'pins/kernel-build.lock.toml', 'tests/host-tests.toml',
           'tools/build-support/turnipmetal.py', str(G), 'drivers/common/include',
+          'drivers/soc/adsp', 'drivers/soc/power/Sm8750Power', 'drivers/common/fat', 'drivers/common/mdt',
+          'drivers/common/scm', 'drivers/common/log',
           'drivers/common/rpmh', 'drivers/soc/thermal', 'drivers/soc/ufs', 'drivers/soc/video/VideoLoad.h','drivers/soc/video/VideoSession.h','drivers/soc/video/VideoEncSession.h','drivers/soc/video/Sm8750Video.cpp','drivers/soc/video/LICENSE','drivers/soc/audio/Sm8750Audio/AudioPcm.h','drivers/soc/video/VideoStreamState.h','drivers/soc/wifi/Sm8750Wifi/Sm8750Wifi.cpp','drivers/soc/bluetooth/tests/sleep_resume_host.cpp', 'drivers/soc/usb/Sm8750Dwc3/Sm8750Dwc3.cpp','drivers/soc/usb/Sm8750Dwc3/tests/usb_sleep_ask_host.cpp', str(B))
 TOK = ('kernel','page-tables','hazards','retirement','notifications','pipeline-variants','memoryless-pool','conformance','build-trees')
 
@@ -57,6 +60,7 @@ def run(*args,cwd=None,env=None,timeout=600):
 def stage(args, folder):
     s,t = folder/'soc',folder/'turnipmetal'
     extract(args.system,'system',s,SYSTEM)
+    adsp = adsp_abi.stage(s)
     extract(args.turnipmetal,'turnipmetal',t)
     for lock,key in [(s/'pins/turnipmetal.lock.toml','turnipmetal'),(t/'pins/mesa.lock.toml','mesa')]:
         if tomllib.loads(lock.read_text())['source'] != PINS[key]:
@@ -190,6 +194,7 @@ def stage(args, folder):
     if args.mesa: extract(args.mesa,'mesa',folder/'mesa',('include','docs/license.rst'))
     (folder/'candidate.json').write_text(json.dumps({
         'status':'source-only; not bootable or device validated',
+        'fc_adsp_26C91': adsp,
         'fc_wifi_26C91': {file: digest(wifi/file) for file in ('Sm8750Wifi/WifiSta.h',
             'Sm8750AirLink/Sm8750SkywalkQueues.cpp','Sm8750AirLink/Sm8750AirLinkInterface.cpp',
             'abi/26C91-mac17j.json','board-header.py','WifiFirmware.cpp')},
