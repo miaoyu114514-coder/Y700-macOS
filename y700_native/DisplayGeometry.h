@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+#pragma once
+#include "frame.h"
+
+// Quartz global coordinates in logical points. In a mirror set the
+// drawable source supplies the desktop, the built-in panel its rotation.
+typedef struct {
+    double left,top,width,height,mainHeight;
+    int angle,mirrored;
+} Y7Layout;
+
+static inline int y7layoutValid(Y7Layout d) {
+    return d.angle>=0 && d.angle<=270 && d.angle%90==0 &&
+           d.width>=1 && d.width<=65536 && d.height>=1 && d.height<=65536 &&
+           d.mainHeight>=1 && d.mainHeight<=65536 &&
+           d.left>=-1048576 && d.left<=1048576 && d.top>=-1048576 && d.top<=1048576;
+}
+
+// Use a desktop-oriented HID report when the panel mirrors an unrotated
+// external source. The single-display and panel-led paths keep native axes.
+static inline int y7mirrorAxes(Y7Layout d,int requested,int externalSource,int sourceAngle) {
+    if(!y7layoutValid(d) || d.mirrored!=1 || !d.angle)return 0;
+    if(requested>=0 && requested<=2)return requested;
+    return externalSource && sourceAngle==0 ? 1:0;
+}
+
+// Low two tag bits hold the internal panel's quarter turns. The next two
+// request no additional rotation, forward rotation or inverse rotation of
+// direct contacts. Unsupported settings revert together to automatic fit.
+static inline uint64_t y7calibratedView(Y7Layout d,int axes,int crop) {
+    if(d.mirrored!=1 || !y7layoutValid(d))return Y7_VIEW_CLEAR;
+    if(axes<0 || axes>2 || crop<0 || crop>1)axes=crop=0;
+    // Aspect-fit in oriented physical pixels. A 16:9 landscape image has
+    // 97-pixel insets which cannot be represented in the keyboard grid.
+    unsigned w=d.angle%180?Y7_PANEL_H:Y7_PANEL_W;
+    unsigned h=d.angle%180?Y7_PANEL_W:Y7_PANEL_H;
+    unsigned x=0,y=0;
+    if(!crop) {
+        double across=d.width*h, down=d.height*w;
+        if(across<down)x=(unsigned)((down-across)*(w*.5)/down+.5);
+        if(down<across)y=(unsigned)((across-down)*(h*.5)/across+.5);
+    }
+    Y7Rect r={x,y,w-x,h-y};
+    if((!axes && !x && !y) || r.right-r.left<w/4 || r.bottom-r.top<h/4)return Y7_VIEW_CLEAR;
+    uint64_t mode=(uint64_t)(axes*4+d.angle/90);
+    return Y7_VIEW_CLEAR | (mode<<48) | (y7pack(r)-Y7_TAG);
+}
+
+static inline uint64_t y7viewport(Y7Layout d) {
+    return y7calibratedView(d,0,0);
+}

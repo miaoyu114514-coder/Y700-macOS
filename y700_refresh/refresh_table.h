@@ -12,6 +12,9 @@
 //     dsi_ctrl_hw_cmn_set_timing_db, ctl_hw_flush_cfg_tbl_v1
 #pragma once
 #include <stdint.h>
+#ifdef Y700_TM03_PANEL_144
+#include "ErhaiDpuBoard.h"
+#endif
 
 namespace y700refresh {
 
@@ -84,8 +87,26 @@ struct HardwareMode {
     }
 };
 
-// Timing IDs: 1000 remains the boot default (120 Hz) with highest score so macOS boots
-// identically to the previous firmware until the user selects another refresh rate.
+static_assert(sizeof(HardwareMode) == 6 * sizeof(uint32_t));
+
+#ifdef Y700_TM03_PANEL_144
+// The board generator expresses horizontal porches over both DSI links.
+// The elden GOP assigns ID 1000 + index and ranks the first timing highest.
+constexpr unsigned kBoardModes = sizeof(sm8750dpu::kModes) / sizeof(sm8750dpu::kModes[0]);
+static_assert(kBoardModes == 5);
+static_assert([] {
+    for (const auto &m : sm8750dpu::kModes)
+        if (m.hfp % 2 || m.hsync != 2*kLinkHsync || m.hbp != 2*kLinkHbp || m.vsync != kLinkVsync)
+            return false;
+    return true;
+}());
+constexpr HardwareMode boardMode(unsigned index) {
+    const auto &m = sm8750dpu::kModes[index];
+    return {m.hz, 1000u + index, 1000u + kBoardModes - index, m.vfp, m.vbp, m.hfp / 2};
+}
+constexpr HardwareMode kModes[] = {boardMode(0), boardMode(1), boardMode(2), boardMode(3), boardMode(4)};
+#else
+// The four-rate I control keeps its original TimingElement IDs and scores.
 constexpr HardwareMode kModes[] = {
     //  hz, timingId, score,  vfp,  vbp,  hfp
     {120u, 1000u, 1000u,   26u, 330u, 138u},
@@ -93,6 +114,7 @@ constexpr HardwareMode kModes[] = {
     { 90u, 1002u,  995u,   26u,  50u, 330u},
     {165u, 1003u,  998u,   26u,  50u,  50u},
 };
+#endif
 constexpr unsigned kModeCount = sizeof(kModes) / sizeof(kModes[0]);
 
 constexpr const HardwareMode *findByHz(uint32_t hz) {
@@ -119,7 +141,15 @@ inline void fillIoavTimingData(uint8_t out[80], uint32_t width, uint32_t height,
         out[off + 3] = uint8_t((v >> 24) & 0xffu);
     };
     const uint32_t hsync = 32u, hbp = 80u, hfp = 48u;
-    const uint32_t vsync = 4u, vbp = (hz == 90u || hz == 165u) ? 50u : 330u, vfp = 26u;
+    const uint32_t vsync = 4u;
+#ifdef Y700_TM03_PANEL_144
+    const auto *mode = findByHz(hz);
+    const uint32_t vbp = mode ? mode->vbp : 330u;
+    // Preserve the existing synthetic IOAV raster at 60 Hz.
+    const uint32_t vfp = mode && hz == 144u ? mode->vfp : 26u;
+#else
+    const uint32_t vbp = (hz == 90u || hz == 165u) ? 50u : 330u, vfp = 26u;
+#endif
     const uint32_t htotal = width + hsync + hbp + hfp;
     const uint32_t vtotal = height + vsync + vbp + vfp;
     put32(4, htotal);
@@ -152,9 +182,15 @@ static_assert(kModes[0].intfDispVStart() == 0x00022930u);
 static_assert(kModes[0].intfDispVEnd() == 0x0015d42fu);
 static_assert(kModes[0].intfProgFetch() == 0x0015fd99u);
 
-// Compile-time verification of 60 / 90 / 165 Hz geometry.
-static_assert(kModes[1].hz == 60u && kModes[1].htotal() == 424u && kModes[1].vtotal() == 6800u);
-static_assert(kModes[2].hz == 90u && kModes[2].htotal() == 616u && kModes[2].vtotal() == 3120u);
-static_assert(kModes[3].hz == 165u && kModes[3].htotal() == 336u && kModes[3].vtotal() == 3120u);
+static_assert(findByHz(60)->htotal() == 424u && findByHz(60)->vtotal() == 6800u);
+static_assert(findByHz(90)->htotal() == 616u && findByHz(90)->vtotal() == 3120u);
+static_assert(findByHz(165)->htotal() == 336u && findByHz(165)->vtotal() == 3120u);
+#ifdef Y700_TM03_PANEL_144
+static_assert(kModes[1].hz == 165u && kModes[2].hz == 144u && kModes[3].hz == 90u && kModes[4].hz == 60u);
+static_assert(kModes[2].htotal() == 336u && kModes[2].vtotal() == 3575u);
+static_assert(kModes[2].intfVsyncPeriod() * 144u == kModes[1].intfVsyncPeriod() * 165u);
+#else
+static_assert(kModes[1].hz == 60u && kModes[2].hz == 90u && kModes[3].hz == 165u);
+#endif
 
 } // namespace y700refresh

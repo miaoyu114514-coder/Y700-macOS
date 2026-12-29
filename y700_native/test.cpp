@@ -20,7 +20,7 @@ int main(){
     assert(intercept(k,at(480,500)) && intercept(k,at(760,630)));
     assert(!intercept(k,at(1150,475)) && !intercept({},at(760,476)));
     unsigned long total=0;
-    for(Y7Rect r:{k,Y7Rect{461,315,1059,638},Y7Rect{84,586,682,909}}) {
+    for(Y7Rect r:{k,Y7Rect{461,315,1059,638},Y7Rect{84,586,682,909},Y7Rect{380,700,1520,952}}) {
         auto restored=y7unpack(y7pack(r));
         assert(!memcmp(&r,&restored,sizeof r));
         for(int i=0;i<=int(maxX);i++)for(int j=0;j<=int(maxY);j++) {
@@ -38,6 +38,9 @@ int main(){
             total++;
         }
     }
+    const auto whole=Y7Rect{0,0,Y7_W,Y7_H};
+    assert(!inside(whole,{axis,axis}) && !inside(whole,{axis,0}) && !inside(whole,{0,axis}));
+    assert(inside(whole,{0,0}) && inside(whole,{axis-1,axis-1}));
     Router s{};
     Finger f[4]={at(760,475),at(100,200,2),at(740,600,3),at(100,850,4)};
     Batch b=s.route(f,4,k);
@@ -62,6 +65,8 @@ int main(){
     s.route(nullptr,0,k);
     auto h=at(760,630);
     b=s.route(&h,1,k);assert(b.start && !b.size);
+    assert(!inside(k,landscape(raw(h))) && inside(k,raw(h)));
+    assert(b.at.x==raw(h).y && b.at.y==axis-raw(h).x);
     ptr.apply(b,send);
     b=s.route(&h,1,{});assert(b.end && !b.size);
     ptr.apply(b,send);
@@ -79,5 +84,5 @@ int main(){
     ptr.release([&](const uint8_t*,unsigned){return ++attempts>1;});
     assert(!ptr.pressed&&attempts==2);
     assert(mouse[6]==0x85 && mouse[7]==2 && n==9);
-    printf("PASS %lu positions, direct/converted overlap, moved panel, mixed contacts, drag, expiry, release retry\n",total);
+    printf("PASS R3.3 raw or landscape, %lu positions, direct/converted overlap, moved panel, mixed contacts, drag, expiry, release retry\n",total);
 }

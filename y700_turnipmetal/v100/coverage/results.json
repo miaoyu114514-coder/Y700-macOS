@@ -1,0 +1,1277 @@
+{
+  "candidate_core_suites": {
+    "gpu-device": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 38.572
+    },
+    "gpu-bandwidth-votes": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 3.326
+    },
+    "gpu-sm8750-power": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 0.465
+    },
+    "gpu-sm8750-rpmh": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 1.269
+    },
+    "thermal-envelope-governor": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 5.381
+    },
+    "kernel": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 27.167
+    },
+    "page-tables": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 0.772
+    },
+    "hazards": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 0.968
+    },
+    "retirement": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 2.225
+    },
+    "notifications": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 2.43
+    },
+    "pipeline-variants": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 0.873
+    },
+    "conformance": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 8.956
+    },
+    "build-trees": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 0.115
+    }
+  },
+  "reference_counts_raw": {
+    "PASS": 386,
+    "FAIL": 13,
+    "NOT_RUN": 54
+  },
+  "api_runtime_cases_not_run": 362,
+  "upstream_capability_declarations": 91,
+  "compiler": {
+    "status": "PASS",
+    "verbose_tests": 192,
+    "seconds": 92.204,
+    "tests_log_sha256": "553a7abc26d1451e8ab35b3deedbe10020c314cafeab9da50068826a41bff2e5",
+    "compiler.so": {
+      "bytes": 70705864,
+      "sha256": "a396fa54eec196a9d0eadd12a65935e20ebd45eaa5e93ccdd04136b3bb84e176"
+    },
+    "gpu.so": {
+      "bytes": 57889648,
+      "sha256": "b076b56a8c9ff9319e4d450b67d9753eec19a58935a8a7c02757c141917b0089"
+    },
+    "build": "same fixed exported source resumed after public dependency installation; original 4 failed environment attempts retained"
+  },
+  "display": {
+    "panel": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 10.557
+    },
+    "dp": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 11.033
+    },
+    "cursor": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 10.048
+    },
+    "color": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 2.643
+    },
+    "bands": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 6.547
+    },
+    "panel-frame-personalities": {
+      "status": "BLOCKED",
+      "reason": "requires legitimate Apple SDK and framework runtime; no substitute"
+    }
+  },
+  "public_target_archive": {
+    "status": "target primitives only; not an Apple driver, kext, image, or device result",
+    "source_pins": {
+      "system": {
+        "commit": "4c19514fc7847b5dd0d81e6828c0347e28923fb3",
+        "url": "https://github.com/yzddmr6/onepluspad-2pro-macos.git"
+      },
+      "turnipmetal": {
+        "commit": "ccfdb6065efaf92800ea349ca9f4d16937202f92",
+        "url": "https://github.com/yzddmr6/TurnipMetal.git"
+      },
+      "mesa": {
+        "commit": "410402205e4a54f6b596f30afbfa48903b2a574b",
+        "url": "https://gitlab.freedesktop.org/mesa/mesa.git"
+      },
+      "board": {
+        "name": "TB322FC",
+        "profile": "I-16+512",
+        "ws_reserve_mib": 1536,
+        "gpu_tables": "b675d38b78f4aa4317cb40521a06f7dc69ce4e57b967275feb671f0fb5b92191",
+        "stock_firmware_header": "b1ae2662c1555268b6fa50603e23ac27871664c36d28f52674d44b65a69abf5a"
+      }
+    },
+    "compiler": "Debian clang version 19.1.7 (3+b1)",
+    "flags": [
+      "-target",
+      "arm64e-apple-macos26.0",
+      "-std=c11",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-mkernel",
+      "-ffixed-x18",
+      "-mno-red-zone",
+      "-mgeneral-regs-only",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "files": {
+      "ArmSmmu4KContext.o": {
+        "bytes": 1992,
+        "sha256": "053dd826a9612a3d6697c1ce6fb9bb79a8ace59f8cb0c931a3e04900f1bbe458"
+      },
+      "ArmSmmu4KPaged.o": {
+        "bytes": 14464,
+        "sha256": "7289542ed29d6ca75f1bf6f16cbfda91b7c5d16b478c5986e87db1683c64c819"
+      },
+      "ArmSmmu4KProgram.o": {
+        "bytes": 1168,
+        "sha256": "1a2233719a66966208411b0286d870ab54fb67cb4a5fcf54271f1e91a6bf5317"
+      },
+      "AdrenoPM4.o": {
+        "bytes": 1376,
+        "sha256": "39f837084b63b45649c7937baec270dbf207f0633290ada034c1de0d9d013f68"
+      },
+      "Sm8750AossQmp.o": {
+        "bytes": 3296,
+        "sha256": "208712a1c0219a142a2716628f1e3845cb4ef4984bbb878c5e7c485b955914d2"
+      },
+      "Sm8750GpuPower.o": {
+        "bytes": 9272,
+        "sha256": "efbb7aa548cb4162e3e52730ba8c8e61fd2fb771aaef4fef584795c279c6f878"
+      },
+      "Sm8750Rpmh.o": {
+        "bytes": 10912,
+        "sha256": "dd8f02e490312c3b14dd41f1b3c81b56743e5d1a7aa4e2210c78616f5d07114c"
+      },
+      "Sm8750SocInfo.o": {
+        "bytes": 4712,
+        "sha256": "73c70add86ea76a31ddcc35d8a07ac3588e8d66b5755c7cec891a47d81ee5b62"
+      },
+      "Sm8750Tsens.o": {
+        "bytes": 1536,
+        "sha256": "f066a1238e98d4e8d08c52ed878b3cecb80ce3604bd4cf3dabf9ee44120fcd2e"
+      },
+      "libY700TM100Public.a": {
+        "bytes": 51688,
+        "sha256": "dbb429b7750f9cd5a39d2f96af000298c169b94f8802c3a62e26cd157dbb1c60"
+      }
+    }
+  },
+  "video": {
+    "status": "PASS",
+    "exit": 0,
+    "sanitizer_lines": 0,
+    "seconds": 13.827
+  },
+  "wifi_tx_pairs": 5041,
+  "metal4_view_pairs": 90000,
+  "fc_button_samples": 65536,
+  "remediation": {
+    "oneplus-reference/display": {
+      "corrected_reference": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 67.513
+      },
+      "checks": 3084,
+      "source": "reference_display_fix.py",
+      "reason": "illegal constexpr depending on runtime parameter; const preserves calculation"
+    },
+    "fc-vendored-reference/input-buttons": {
+      "candidate": "PASS",
+      "source": "board_input.py",
+      "reason": "stale OnePlus volume key mapping; original FC driver correct"
+    },
+    "fc-vendored-reference/display": {
+      "candidate": "five groups PASS; CF/IOKit fixture BLOCKED",
+      "source": "display_candidate.py",
+      "reason": "raw OnePlus panel oracle differs; FC board-specific full model tested"
+    },
+    "fc-vendored-reference/turnip-builtin-shader-pack": {
+      "corrected_reference": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 7.043
+      },
+      "source": "reference_fc_fixes.py",
+      "reason": "test fixture omitted actual hash_paths helper"
+    },
+    "fc-vendored-reference/turnip-error-contract": {
+      "corrected_reference": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.521
+      },
+      "source": "reference_fc_fixes.py",
+      "reason": "two unused isolated test helpers annotated; Werror and original assertions preserved"
+    },
+    "fc-vendored-reference/memory-map": {
+      "status": "BLOCKED",
+      "reason": "FC board carveout oracle mismatch; no boot memory modification"
+    },
+    "fc-vendored-reference/dynamic-memory": {
+      "status": "BLOCKED",
+      "reason": "old live ADSP reserve fixture mismatch; no boot memory modification"
+    },
+    "fc-vendored-reference/pr-check": {
+      "status": "BLOCKED",
+      "reason": "vendored subtree has no upstream .github/pull_request_template.md"
+    },
+    "fc-vendored-reference/build-cache": {
+      "status": "BLOCKED",
+      "reason": "nested Git fixture plus missing original WCN amss20.bin private firmware"
+    },
+    "fc-vendored-reference/metal-unheld-colors": {
+      "corrected_reference": {
+        "status": "PASS",
+        "exit": 0,
+        "tests_passed": 5,
+        "failed": 0,
+        "ignored": 0,
+        "seconds": 0.56,
+        "log_sha256": "cdf5479bb0dfdfba3a72100d440e6320e65d31cf8874deed578ef4a528b361a5",
+        "cases": [
+          "tests::unheld_colors::held_colors_stay_in_every_render_pass",
+          "tests::unheld_colors::an_unused_unheld_color_is_in_no_render_pass",
+          "tests::unheld_colors::a_fetch_of_an_unheld_color_reads_zero_in_an_instance_that_holds_it",
+          "tests::unheld_colors::writes_of_an_unheld_color_start_from_zero",
+          "tests::unheld_colors::a_blend_into_an_unheld_color_blends_over_zero"
+        ]
+      },
+      "initial_rebuild": {
+        "status": "ABORTED_BEFORE_TEST",
+        "exit": 137,
+        "log_sha256": "a77fc202e866cb1e911d1b47539d592c5d0ff60bffc48d3b01919461bd454505"
+      },
+      "source": "reference_legacy_metal.py",
+      "reason": "exact original patched FC legacy upstream compiled under bounded resource settings and all 5 native CPU Vulkan tests passed; no original assertions or cfg removed"
+    },
+    "fc-vendored-reference/metal-library-compat": {
+      "corrected_reference": {
+        "status": "PASS",
+        "exit": 0,
+        "tests_passed": [
+          5,
+          2
+        ],
+        "cases": [
+          "tests::format_2_2_libraries::a_format_2_2_library_compiles_as_today_s_layout",
+          "tests::engine_struct_array_reference::each_thread_reaches_its_own_element",
+          "tests::engine_fragment::a_group_on_a_color_input_takes_the_fetch_s_order",
+          "tests::engine_slot_argument_samplers::the_binder_writes_the_slot_and_the_argument_samplers",
+          "tests::engine_slot_argument_samplers::a_slot_texture_samples_through_an_argument_buffer_sampler",
+          "container::tests::format_2_2_entries_hold_their_module_to_the_next_start",
+          "abi::tests::a_reference_to_an_array_of_structs_states_its_element"
+        ],
+        "log_sha256": "67a9bfa1cf818cd1b14b53fb8225c118e3194a4c6734f51919bdd3d9a7fae25f",
+        "failed": 0,
+        "ignored": 0
+      },
+      "source": "reference_legacy_metal.py",
+      "reason": "actual original translator and AIR crates, exact pinned public inputs, all original filters executed"
+    },
+    "linux-fdt-transplant (oneplus and FC)": {
+      "status": "BLOCKED",
+      "reason": "actual AArch64 checkpoint register x0 cannot compile natively on x86; no synthetic monitor substitute"
+    }
+  },
+  "no_target": {
+    "driver_objects": "51 TUs, blocked legal MacOSX26.1.sdk",
+    "driver_contract": "blocked shared cache and real linked Metal binary",
+    "kc": "blocked matched KDK, source/build integration and authorized board data",
+    "hardware": "not run by user constraint"
+  },
+  "legacy_production_regression": {
+    "check.sh": {
+      "exit": 0,
+      "log_sha256": "1af06c187233d1e3700263775b1cf815a25d335b75648b52caef1c8434210b2"
+    },
+    "tm03-host-only": {
+      "status": "BASELINE_AND_BRANCH_IDENTICAL_ENV_BLOCK",
+      "error": "/usr/bin/clang++ missing in unchanged refresh.py",
+      "refresh_sha256": "89a84865795d133416ca2f7a5785d18c2eaa8997e18e67f6c036fc50d42b1cd8"
+    }
+  },
+  "core_final_log_sha256": "8a3e46ae8202ee1d1ceaa9ab5344e6620eccc1d662cd13f1a72dc5f323e98832",
+  "target_sdk_settings_exact": "5129596158c8ed65953feb9f40eac98e74c8e4fcf5acb5629a0642f3f65663ff",
+  "legacy_public_cargo_lock_sha256": "fa01689836917662082669042077c32c4fc46f2d57d04593fd13794005cc095e",
+  "legacy_public_rebuild": {
+    "pin": "46e7cc96a284150bdf19b4a6a7890b0a8bc0ef71",
+    "rustc": "rustc 1.100.0-nightly (0ed41eb41 2026-09-04)",
+    "public_lock_sha256": "fa01689836917662082669042077c32c4fc46f2d57d04593fd13794005cc095e",
+    "cpu_icd_sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+    "build_env": {
+      "CARGO_BUILD_JOBS": "1",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_DEV_INCREMENTAL": "false",
+      "CARGO_PROFILE_TEST_INCREMENTAL": "false",
+      "CARGO_PROFILE_DEV_RUSTFLAGS": "-Zthreads=1 -Zuse-sync-unwind=yes",
+      "CARGO_NET_OFFLINE": "true",
+      "RUSTFLAGS": "--cfg m2v_cpu_icd only for unheld-colors"
+    },
+    "first_lock_resolution_sha256": "ac910cbc52b03ac1f0a0dc80292840f8cf562ee4fcbed1a084fc63549a0b79c6",
+    "first_fetch_sha256": "d4e8f22b8098f41c5482100faeeb282b2bd726cbab595d4843c95d75aa551d1c",
+    "status": "PASS",
+    "tests_passed": 12
+  },
+  "additional_fc_radio_audio": {
+    "bluetooth_candidate": {
+      "bluetooth-hci-shim": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 11.35,
+        "log_sha256": "ac3860d5e66602a89b0088fcd5e103d918c95a5080a0951a363af96fed60c2b3"
+      },
+      "bluetooth-h4-att-mtu-replay": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 3.473,
+        "log_sha256": "855aecd2f77ab0345068a04f580d1d8ab0feed658879751407aa8d24b8cb7c17"
+      },
+      "bluetooth-h4-decoder-replay": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.372,
+        "log_sha256": "0b45c9648797da163a20c0dc0770625a6cdeb9ddf9d14ad7329f5e23d9ef9b65"
+      },
+      "bluetooth-uart-irq": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "6b8e7ddceba8e3170324e6cfcf149681633c012afa1a9ed3a3c3a5916cfe8b43"
+      },
+      "bluetooth-nvm": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "7abcfd76a5850456d26c83222889d30c61e05d8275fe035a3ece43109e3aa968"
+      },
+      "bluetooth-host": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 3.727,
+        "log_sha256": "295699dc97c1c35cef6ea9f9b45127bdfe86d743569b201e54e488cce19f9b14"
+      },
+      "bluetooth-sleep-resume": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 5.485,
+        "log_sha256": "911436c12552ab04f6ed0ee7f0da615de076cd4a84c150b4b27b844e224e466f"
+      },
+      "bluetooth-bringup": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 43.577,
+        "log_sha256": "9cff70bca13966e6f441987ea0b452ba261cb0d0ec098aa44c1536c633a20b6b"
+      }
+    },
+    "audio_candidate": {
+      "amp-probe": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.004,
+        "body_sha256": "dc78be89fe1d0c538e47993cc67e17ee7476c2128b45b2d43f2399c1e4f2f39b",
+        "log_sha256": "667a0104a69118876d3cadd71eb6266ac19f91a0df7bb337197cab3c8d6b2659"
+      },
+      "audio-data-source": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.667,
+        "log_sha256": "25defd0233001b2dc5d8ab5aaf87925fcc82c0dab5f369f662df2e58ee73c45a"
+      },
+      "audio-output-volume": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.866,
+        "log_sha256": "24e203e3004a753e688b150b9d8eef753e8490699cfc69a835488ed844b07df3"
+      },
+      "audio-driver-host": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "ce4a27ec2669b3f5f7654235a2df647ec16987bc84fd82abff201224b654fc79"
+      },
+      "audio-device-controls": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.265,
+        "log_sha256": "eeece33f559018950d14647d24456c8c46696d953bf641ef249506b4435c94b9"
+      },
+      "audio-gpr": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "330090daa910861ad524e80d9c434a0a34d71667f5fac088ab82ffd6875e0431"
+      },
+      "audio-audioreach": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.415,
+        "log_sha256": "ced52200ec06fbbbea35eb0a269afc83501f52129a97b2085a7814677c5beb87"
+      },
+      "audio-sequence": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.415,
+        "log_sha256": "4129d49ae191f063ee0552d32bd7a8f0ee8fe54a819214ae786076dc2e4939ba"
+      },
+      "audio-control-wire": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.165,
+        "log_sha256": "7ea1a1d202c1463c1365d0602c441989ceea6f667761299c632c744adf481090"
+      },
+      "audio-device-timing": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.566,
+        "log_sha256": "3d89360cae757d1a91d1f0867cf9d97bf458b5a2d344c546921bc9c01306e1b7"
+      },
+      "audio-aw88261-sysst": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.165,
+        "log_sha256": "1646f8acd06a1f8f86c83cf62e38ac0fbea9ee75a009d01c856251e237f5885c"
+      },
+      "audio-recovery": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.416,
+        "log_sha256": "6af88eb410e1623d800eafb039f0a0c587e40032a11ff9d7e773ae0b57d79e26"
+      }
+    },
+    "original_vpu_candidate": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 14.962
+    },
+    "scan_masks": 256,
+    "scan_filter_priority": 1024,
+    "pcm16_gain_pairs": 6619136,
+    "pcm16_invalid_gain_pairs": 131072,
+    "pcm16_total_assertions": 6750555,
+    "amp_initial_failure_cases": 299,
+    "amp_immediate_retry_cases": 299,
+    "core_suites": {
+      "gpu-device": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 39.305,
+        "log_sha256": "d3b609dda0fddb0309db7c65c92888a702b04b52961394cd7738a1a1ad548266"
+      },
+      "gpu-bandwidth-votes": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 3.836,
+        "log_sha256": "4f8dbc57b5aa917442209ec25b746eb406acb7652cda35d7a6de2f43e40703e7"
+      },
+      "gpu-sm8750-power": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.669,
+        "log_sha256": "414d92d9eb86fba5d785f93159258b08950409efb6a085261489d13058d71853"
+      },
+      "gpu-sm8750-rpmh": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.32,
+        "log_sha256": "a82e2cf628b8255bbe17a5ac0e1bc4384004fb6156ab75aca75fa01bc4ed67e5"
+      },
+      "thermal-envelope-governor": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 5.856,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "kernel": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 24.912,
+        "log_sha256": "1d442654a724447fc1d91db3de54fb32e6cfea1762361f487f4f2200698cd383"
+      },
+      "page-tables": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.722,
+        "log_sha256": "3e30921557626bf87c90ee51dfd603e61cb2dfaec8f8357bc81d5ec8dc7a7178"
+      },
+      "hazards": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.124,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retirement": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.126,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "notifications": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.228,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pipeline-variants": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.617,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "conformance": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 8.212,
+        "log_sha256": "89b3db0a73e71af0464c16d826df047ae64ed48fed2dff9ac4faf09ea32cadca"
+      },
+      "build-trees": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.165,
+        "log_sha256": "c3a83593d26384c7ba197fc59d784f63c97d392d7d404bd5e99e5f1e4a48395d"
+      }
+    },
+    "aggregate_log_sha256": "a4a141d750df226825e8033493224ff0b61fb87a8b0c3093b92d147e77426903",
+    "target_hardware": "DEVICE_PENDING; all above public source model / mock HAL/owner"
+  },
+  "fc_video_picture_recovery": {
+    "status": "PASS public host models; target VT SDK and hardware pending",
+    "actual_candidate_source_hashes": {
+      "VideoSession.h": "38bcfb3e71b06499559910ce3450a58d2d0b895ca031349c35a3b310b8c92946",
+      "vt/Sm8750VideoVTHost.cpp": "6f271fe472d947d10b920bf74f0de0064861250c6b1a00a29ffe0b8d1975376a",
+      "vt/SpareSurfaceCredits.h": "4071d3809700586aa9810eaf00bf40c04be58450fcf789726e16e590e3ca8670"
+    },
+    "suites": {
+      "video-bringup": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 15.918,
+        "log_sha256": "dae81e9d43600f9dec8f2c19b5a80d3897a0e5b85dda5732937c20e864f21f1a"
+      },
+      "video-zerocopy": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 118.664,
+        "log_sha256": "0e434693fff315c48515238a3c83a09ff11865dbec584bac1c0eb27167a323e4"
+      },
+      "video-encode": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 13.797,
+        "log_sha256": "00bab6951759be67b93cea6a9bc2997b203b0a576094950e2912bfe153fb8425"
+      },
+      "video-irq": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.571,
+        "log_sha256": "235663afb1b4e7487262360780681e9c86a5114be9e13526812e4041add28f1d"
+      },
+      "video-spares": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.008,
+        "log_sha256": "71384e6886cbf57f4a46a84739a339de3bdedd6bcfeee66f4083fde2146d9296"
+      }
+    },
+    "spare_policy_cases": 16514,
+    "stream_strict_fixture_retest": {
+      "status": "PASS",
+      "log_sha256": "af06095ee279fdb6e9bd52920daf96d16e1f6d843d0ac1f3c71c99b4fa536e16",
+      "reason": "same exact production source; formal info=2 packet and actual shutdown(true,true) recoverable-route cleanup"
+    },
+    "limitations": "no duplicate Dbuf current-token fallback from donor; original FC heldReply, no-output release, cancel/authorization and target ABI preserved"
+  },
+  "fc_dp_relock": {
+    "status": "PASS actual FC generated host model; DEVICE_PENDING",
+    "first_attempts": {
+      "panel": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 12.196,
+        "log_sha256": "f35b191fe5bd8456f37f86c3c188b1eaf51494642d388706eb2ff52eb5d1d6fd"
+      },
+      "dp": {
+        "status": "FAIL",
+        "exit": 1,
+        "sanitizer_lines": 0,
+        "seconds": 13.887,
+        "log_sha256": "6ee0161fdecb1795343252d2ac10d5f1c408ecbcde038c22f0ee33e0d3f43cbc"
+      },
+      "cursor": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 12.342,
+        "log_sha256": "f2f72e0507f6a4c7fe90ed333d9283bf4f4837799d4bb646ed10593bc30311ac"
+      },
+      "color": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.855,
+        "log_sha256": "99c708464070dd7ad7b800438d4df4e795797b16785e20216946e2f967b1fba0"
+      },
+      "bands": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 7.448,
+        "log_sha256": "a74967b2145ae722cc87e9a9c0d3b12744ae3e4ba0ee81eea0fcd7e2d3e1f93b"
+      },
+      "panel-frame-personalities": {
+        "status": "BLOCKED",
+        "reason": "requires legitimate Apple SDK and framework runtime; no substitute"
+      }
+    },
+    "final_dp_lane": {
+      "status": "PASS",
+      "exit": 0,
+      "sanitizer_lines": 0,
+      "seconds": 15.227,
+      "log_sha256": "6ff9391661ef693ff648605d311b5e538823fba7e8e44fae7ac5d6ffbfea0c24"
+    },
+    "raw_d0_mismatch_sha256": "fef03be4fc9ca1a049182cd2f0d1b14a1dca04b215affd9ef1833b14f8a128ad",
+    "catalog_observation_sha256": "18c031d1554264a40e26a12d75742cf660730d9e4889a17651ce70d9db6f666e",
+    "corrected_d0_final_sha256": "61a76e14907bcb0a33635612b92cc04cf47b5e78fc696d3e46435939e6e5c1e5",
+    "fc_catalog_exact": [
+      [
+        1920,
+        1080,
+        148500000
+      ],
+      [
+        2560,
+        1440,
+        241500000
+      ],
+      [
+        3840,
+        2160,
+        297000000
+      ],
+      [
+        1920,
+        1080,
+        297000000
+      ]
+    ],
+    "display_source_sha256": {
+      "DpHotplug.h": "35c1f6679ebbe9d0162378558c7779e231db2a84407b0fba1ff107691b1300dd",
+      "DpRelock.h": "cb915f0d3a54ca5a944b899dc4c72b83e3bcced2199eb1aeaff85f3ef04b6808",
+      "Sm8750DpBridge.h": "f5f014ddc9bed96002688198f9be958d36d67e3dc83cd484379d9ab170224126",
+      "Sm8750Dp.cpp": "07363b1d2d3b3502adfee341d1012f9c2b77b4ed16f5cad0bddf647eb99a4b30"
+    },
+    "source_manifest_sha256": "50291a370152ee432e62a1d3edfc55820ef62ca893c8060a59e478cf60affdd8",
+    "limits": {
+      "relock_ms": 200,
+      "temporary_gone_ms": 1500,
+      "poll_ms": 100,
+      "external_max_width": 3840,
+      "topology_generation_changes": "fail closed via original confirmed drain; fixed FC QHD240 DSC unchanged"
+    }
+  },
+  "legacy_replay_strict_offline": {
+    "status": "PASS both independent original lanes in separate strict executions; not one default all-pass attempt",
+    "exact_total": 12,
+    "pin": "46e7cc96a284150bdf19b4a6a7890b0a8bc0ef71",
+    "fc_patch_base": "7fd1e81b41c9795f7cb82776fdac843db0c66813",
+    "rust": "rustc 1.100.0-nightly (0ed41eb41 2026-09-04)",
+    "tools": {
+      "bin/rustc": "886720b1dcdfd45e9113265b4e884c9b2ca421b98d54582a2bad9bca387c955e",
+      "bin/cargo": "191f2281b92a06b259a1c74325b486fa081a9ce4fbc4d982c1326a3a5ede2268",
+      "lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-as": "57bdd9fdeea7f009c06423e06e50ebd47e25f2b8d8b42957e5067753672eda99"
+    },
+    "cargo_lock_sha256": "fa01689836917662082669042077c32c4fc46f2d57d04593fd13794005cc095e",
+    "patches": {
+      "main-optimizations-on-development-46e7cc96.patch": "2ad0466e8439254d435986056cf34466f5a6021648d5c4e1333b1965c517b7ce",
+      "rate-map-buffer-reflection.patch": "fa6c30b8398f7a8a1c489c8a03993c36a036e8621f1cab4efa28532b0fa2c227",
+      "opaque-indirect-pointer-reflection.patch": "334ded08ba78272a76b7832752d9086567b16e823e1fb10fa5d27d0f5feef5c7",
+      "identity-texture-swizzle.patch": "565a4d96449bf5ab5bb337c35f18795dd680dfaa3bbb8c04b5c0cc2b5f6d37a0",
+      "sixteen-mib-memory-blocks.patch": "995c80a6d0e1c2fa594ece0bd3af1c1871d139f190bd83fca85d525556fedc53",
+      "hold-back-and-trim-kept-memory.patch": "ed4281010da35381cce33fe5b2ce33d549c4dae90d946cd35f7ebb2ff0d285a0",
+      "skip-released-copies.patch": "e07fd696c623ce85ba907b031960844e3d385ee575e1ae0d782225feb5b85a4e",
+      "reimport-partly-held-pages-where-imports-pin-apart.patch": "fd9c678e946aa055fcbfca6de01f46c78fc5ffe46c3fafcd357ed850ec767df5",
+      "iosurface-alignment-is-what-the-runtime-takes.patch": "dbb4f022df7c4ec0155b31bc15358a825efcfbe7702ab61c15f45c8577359983",
+      "metal-runtime-worker-start.patch": "583d8a9784ad47e98d3b060357cbcd5c43bf4f8c99f9d12f8b0ee69492c39a02",
+      "metal-scheduled-on-submit.patch": "b4ffaf287fe30095f6d9ff332d3127fa4701f10c8f968b2a916c1966bcfaf658",
+      "metal-failed-cb-runtime.patch": "7845e953354351259591a10632b85ff994d32f044451311ea3e2b56cfb657edb",
+      "metal-submit-batch-bookkeeping.patch": "9e2e63e158a8f8662acd98af40e61606662dc46a136ffcdf56a2077c951766ea",
+      "texture-barrier-is-a-render-target-barrier.patch": "4967e89b74c471ad8969117a033880a79bad61b761c5d6a4f40ccec27d7cd164",
+      "indirect-argument-buffer-layout.patch": "05405cc8272efd385a9f62bdc68fa4da6528e63b4805f919f7af7f8e4d8a01b0",
+      "tighten-partial-pass-render-area.patch": "4c36e0a06b6d2555235634ee8624ae0bfdb9cf2b97e13d235886e0dded086f3c",
+      "simdgroup-matrix-shuffle-xor.patch": "8808f4727201b7aebbbdb7b25b1c1b0c942299085e8f425c9c20d50f07c39700",
+      "host-in-place-tile-store-bounds.patch": "891844399c8244c7d2fde9097ac8eacf966575a3ce9dfcb7edcc44645a9081d1",
+      "ycbcr-in-place-codes-and-read.patch": "1ec2e95f91a3b9c83118db8db9adc65787d5f10c04005f1349ba7ca904ebcb3e",
+      "reclaim-preallocated-and-ahead-blocks.patch": "39f61967e20f8732a500b28186331ee7c69e63305020b3c2a04788f652a4749d",
+      "metal-wake-room-waiter.patch": "3db6f286489eb0e62c626df511034816414e1cf2c08801c5f71bd70180bb517e",
+      "unheld-memoryless-colors-left-out.patch": "1766827f9b95d547f88ce2e603726a9d04e87482f47e5bde76e873086d1ddea3",
+      "adreno-830-dont-care-store.patch": "0628e579d92acb340faafcec2d3f4d072e5e14fa619ebd77eec09bf879391eab",
+      "metal-varyings-map-infinities.patch": "55b052a6d1c8bdd9d73b26792baf5df51bd3d666f5010c2ef478ad29db140714",
+      "metallib-format-2-2.patch": "8148817eafc6614518066b73eb10d85d2c5468a8b385bf0ce06b2695bb40e3e5",
+      "struct-array-reference.patch": "1b3d49da482078e81d6e08ef32fba11ad4639534a0189da81a9dd174ac974cd1",
+      "color-raster-order-groups-take-the-fetch-order.patch": "63b7432b8555d28876bf650a07d925e007216b391d7b7fde2f8f5dfbdb8dc8d8",
+      "slot-textures-through-argument-samplers.patch": "1bb54cd8bb0693aead0e9843ffef2f472795a76f02c20c05cd56adc10ff73ebd"
+    },
+    "cache_archives": {
+      "cc-1.16.0.crate": "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4",
+      "syn-3.0.12.crate": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+      "bitflags-2.13.2.crate": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "digest-0.11.3.crate": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+      "crypto-common-0.2.2.crate": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+      "wait-timeout-0.2.1.crate": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11",
+      "memchr-2.8.4.crate": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "cpufeatures-0.3.2.crate": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+      "find-msvc-tools-0.1.18.crate": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
+      "once_cell-1.21.4.crate": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "itoa-1.0.19.crate": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "serde_core-1.0.230.crate": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "serde-1.0.230.crate": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "quote-1.0.47.crate": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "vcpkg-0.2.15.crate": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+      "ahash-0.8.17.crate": "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860",
+      "smallvec-1.16.7.crate": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+      "hashlink-0.9.1.crate": "6ba4ff7128dee98c7dc9794b6a411377e1404dba1c97deb8d1a55297bd25d8af",
+      "proc-macro2-1.0.113.crate": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+      "libsqlite3-sys-0.30.1.crate": "2e99fb7a497b1e3339bc746195567ed8d3e24945ecd636e3619d20b9de9e9149",
+      "hashbrown-0.14.5.crate": "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1",
+      "zmij-1.0.23.crate": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "serde_derive-1.0.230.crate": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+      "libloading-0.8.9.crate": "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55",
+      "fallible-streaming-iterator-0.1.9.crate": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a",
+      "hybrid-array-0.4.16.crate": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+      "shlex-2.0.1.crate": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "version_check-0.9.5.crate": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "syn-2.0.119.crate": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "pkg-config-0.3.34.crate": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "zerocopy-0.8.66.crate": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+      "ash-0.38.0+1.3.281.crate": "0bb44936d800fea8f016d7f2311c6a4f97aebd5dc86f09906139ec848cf3a46f",
+      "cfg-if-1.0.5.crate": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "sha2-0.11.3.crate": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+      "typenum-1.20.1.crate": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "libc-0.2.192.crate": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "block-buffer-0.12.3.crate": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+      "base64-0.22.1.crate": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+      "serde_json-1.0.157.crate": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "rusqlite-0.32.1.crate": "7753b721174eb8ff87a9a0e799e2d7bc3749323e773db92e0984debb00019d6e",
+      "fallible-iterator-0.3.0.crate": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649",
+      "unicode-ident-1.0.27.crate": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+    },
+    "icd_sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+    "icd_library_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+    "first_default": {
+      "status": "FAIL",
+      "report_sha256": "ab124424e7e5efa831e415636c2424885175a53910a7d3c077d8084817c490dd",
+      "metadata": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.379,
+        "command": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu"
+        ],
+        "log_sha256": "da4a4e2e38785351305ffb36ec9b439bf8338c9e889abf0ffdee393ec5d9223d"
+      },
+      "unheld-colors": {
+        "status": "FAIL",
+        "exit": 101,
+        "sanitizer_lines": 0,
+        "seconds": 313.977,
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "metal2vulkan-runtime",
+          "--lib",
+          "--",
+          "tests::unheld_colors"
+        ],
+        "log_sha256": "a799f169aa2bf51a56b078b79842c4d2e6e6282de4a03c46c14bd3b48297c057",
+        "tests_passed": [],
+        "cases": []
+      },
+      "library-compat": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 239.263,
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "metal2vulkan-air",
+          "-p",
+          "metal2vulkan",
+          "--lib",
+          "--",
+          "format_2_2",
+          "a_reference_to_an_array_of_structs",
+          "engine_struct_array_reference",
+          "a_group_on_a_color_input_takes_the_fetch_s_order",
+          "a_slot_texture_samples_through_an_argument_buffer_sampler",
+          "the_binder_writes_the_slot_and_the_argument_samplers"
+        ],
+        "log_sha256": "f10f0067d3aa601515469993512b63dd8ed64ebc385401b450c1b8ac1388bdfb",
+        "tests_passed": [
+          5,
+          2
+        ],
+        "cases": [
+          "tests::format_2_2_libraries::a_format_2_2_library_compiles_as_today_s_layout",
+          "tests::engine_fragment::a_group_on_a_color_input_takes_the_fetch_s_order",
+          "tests::engine_struct_array_reference::each_thread_reaches_its_own_element",
+          "tests::engine_slot_argument_samplers::the_binder_writes_the_slot_and_the_argument_samplers",
+          "tests::engine_slot_argument_samplers::a_slot_texture_samples_through_an_argument_buffer_sampler",
+          "container::tests::format_2_2_entries_hold_their_module_to_the_next_start",
+          "abi::tests::a_reference_to_an_array_of_structs_states_its_element"
+        ]
+      },
+      "actual_failure": "rustc process SIGKILL 9 before runtime tests while other public compilation active; Cargo exit101; no assertion failed"
+    },
+    "fresh_serial_single_lane": {
+      "status": "PASS_SINGLE_LANE",
+      "report_sha256": "b659a1b61ab2a0e1e01b4f9f310fb0ca3dceeaac92cac21360b1c71661c3337f",
+      "metadata": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.594,
+        "command": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu"
+        ],
+        "log_sha256": "a4171b1a53692815d335b729f6b357458eef5ea09bf43441f82c2563141d850c"
+      },
+      "unheld-colors": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 296.192,
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "metal2vulkan-runtime",
+          "--lib",
+          "--",
+          "tests::unheld_colors"
+        ],
+        "log_sha256": "7a4db21fec0b73c3f1f15336595af90f5b0e2f8192f67085348652e72abd1fdb",
+        "tests_passed": [
+          5
+        ],
+        "cases": [
+          "tests::unheld_colors::held_colors_stay_in_every_render_pass",
+          "tests::unheld_colors::a_fetch_of_an_unheld_color_reads_zero_in_an_instance_that_holds_it",
+          "tests::unheld_colors::writes_of_an_unheld_color_start_from_zero",
+          "tests::unheld_colors::an_unused_unheld_color_is_in_no_render_pass",
+          "tests::unheld_colors::a_blend_into_an_unheld_color_blends_over_zero"
+        ]
+      }
+    },
+    "cache_negative": {
+      "empty": {
+        "status": "REJECTED_BEFORE_SOURCE_EXPORT",
+        "exit": 1,
+        "sha256": "9e425010d3fbc1d48070c66d9f26bd04067922487097dbf5728c896a045b41e8"
+      },
+      "wrong": {
+        "status": "REJECTED_BEFORE_SOURCE_EXPORT",
+        "exit": 1,
+        "sha256": "6d40619090ead40d74c748267e61518e5ae2b41865921ef33607a6d3f992f3c2"
+      }
+    },
+    "parser_contract": "exact positive and 5 negative synthetic receipt parser paths + 2 empty/wrong cache paths; no test count from synthetic input",
+    "network": "default/retry --offline with CARGO_NET_OFFLINE=true; fresh CARGO_HOME from checksum-verified prefilled registry archives/index only; no inherited extracted source, no fetch; explicit --prepare-cache is separate optional public acquisition mode"
+  },
+  "fc_peripheral_arm64e_leaves": {
+    "status": "PASS 31 actual public arm64e MH_OBJECT; no complete target link or hardware",
+    "receipt": "coverage/peripheral-target-objects.json",
+    "independent_runs": 2,
+    "objects": 31,
+    "archives": {
+      "common-readonly": {
+        "bytes": 8144,
+        "sha256": "83ea3ea5fab70d19a3f8309b244db28eea1d3ca221f924b9a7c9acc81ebb68a2"
+      },
+      "audio": {
+        "bytes": 56952,
+        "sha256": "58fdefaccbde50993baccbadb7d52abe0068871257e59a49f8d58af98be25c45"
+      },
+      "power-protocol": {
+        "bytes": 37792,
+        "sha256": "b7e4c7204f4e62153cc4a48768d6906839814ec8eb1865ad187f35e7cb23b1aa"
+      },
+      "sensor-pipeline": {
+        "bytes": 144528,
+        "sha256": "ba4b0fdbacc991f346bf15f47076fede1880560c635ed7a37f4363a47a6b0a77"
+      },
+      "usb-firmware-parser": {
+        "bytes": 5168,
+        "sha256": "568383a6d253ad9f31884666b648ad7a30c0969a1574a87fe0dff3340adc25e7"
+      },
+      "wifi-qrtr": {
+        "bytes": 6688,
+        "sha256": "5dea6e8f32d0e8a660129555053622f5ce773fa4e40051372ac08aa60d0c4ba1"
+      }
+    },
+    "archive_total_bytes": 259272,
+    "same_oneplus_C_source": 21,
+    "FC_preserved_or_different": 10,
+    "manifest_a_sha256": "71733ceb706c9c862e2a5cc832677f057fbf170f7bd4ef00f86065ffb6401466",
+    "manifest_b_sha256": "71733ceb706c9c862e2a5cc832677f057fbf170f7bd4ef00f86065ffb6401466"
+  },
+  "fc_camera_cpu_owned_raw": {
+    "status": "PASS actual FC source ASan/UBSan; real ISP, sensors and target driver pending",
+    "source_base": "7fd1e81b41c9795f7cb82776fdac843db0c66813",
+    "command": "lab.py --tm100 --system /S --turnipmetal /T --camera-out NEW",
+    "actual_candidate_sha256": "67c3b569705a475003ba263a7a9700a191cc85530d82ff2c6d5eafbaf5db03a8",
+    "suites": {
+      "camera": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 138.171,
+        "log_sha256": "e78495446cf2f90e68c429a83a01d88690d125105067b5dafbb47d991c7094e9"
+      },
+      "camera-extension-isp": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.071,
+        "log_sha256": "c9a6c3a66b635f26f2f9108208dc70f3014a5edc0150e6e5b573bf7116a265df"
+      }
+    },
+    "front": {
+      "full_sync": 14,
+      "AE_samples": 3,
+      "duplicate_row_sync": 0
+    },
+    "rear": {
+      "full_sync": 14,
+      "AE_samples": 3,
+      "duplicate_row_sync": 0
+    },
+    "ae_only_row_sync": 256
+  },
+  "fc_usb_console_gap": {
+    "status": "HISTORICAL PASS original scoped tests; independent review later reproduced 6 additional assertion failures on old implementation; corrected candidate PASS separately",
+    "command": "lab.py --tm100 --system /S --turnipmetal /T --usb-out NEW",
+    "actual_candidate_hashes": {
+      "LogCursor.h": "0e9f1ad1146fb015f5cd85f218ce24086305bcda2e7fc2613a5bb552eda704c7",
+      "Sm8750Dwc3.cpp": "e6c48cadb83be86b53f7dcbf16c2a2b55503464a418e64f99bf46a41fe939edb"
+    },
+    "suites": {
+      "sleep-ask": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.008,
+        "log_sha256": "5bfb76e765c94035530f95c0f12b9df47c185f4c679f174b4462f0d7da14cbba"
+      },
+      "log-cursor": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.032,
+        "log_sha256": "5fef17e2dbfed09d11a475e94e4a11d9193908076881e353113304f6a537b6ad"
+      }
+    },
+    "coverage": [
+      "long gap",
+      "only infer full lap when proven",
+      "unchanged index ambiguous",
+      "resume",
+      "clock retreat settles before read",
+      "old lock-free writer race",
+      "actual pending-off method canceled before worker"
+    ],
+    "followup_receipt": "coverage/usb-review.json"
+  },
+  "fc_touch_pen_deadline": {
+    "status": "PASS actual FC extracted report/retire/deadline methods and all 5 original touch suites; target HID/real pen pending",
+    "command": "lab.py --tm100 --system /S --turnipmetal /T --touch-out NEW",
+    "source_hashes": {
+      "Nt36536.cpp": "39873fe2095f049f1e121c43b8d4e89def71f26c2ebd063b821b89fa88e644d6",
+      "FcPenRange.h": "04d02a34ae80454b218363f01dc881f98e00c83a6913284fbb90f19625394e22",
+      "StylusHid.h": "047b2a7fe820a1d6fe9a08058bde846ddde11febed094b3ecdc374031b04bc1d",
+      "TouchNative.h": "fb59f21f17f70058875a72b3df4706c847d97001c309f6669c5114dc9e6ba73b"
+    },
+    "pen_fixture_build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual_method_sha256": "22d8a6e8faf9c943594e1499dcae51f1c3cfab2de12fa2d87af860e6d2c86251",
+    "suites": {
+      "touch-stylus": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.265,
+        "log_sha256": "2eddd20ce4b1f9ce4384a4df8d45cd7bde2e8462a60f8023a9e7ab50ffcec4ec"
+      },
+      "touch-native": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.371,
+        "log_sha256": "35cf0f1b8590b075bd60ab6a16e5ebf3cf5ff66df721b05bb0a6971dd37d63f5"
+      },
+      "touch-irq": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "touch-wake": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "touch-spi-timing": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.215,
+        "log_sha256": "064a62615314ef0aacbcd1a51eb2a72279683424b67bdd9ffddc73c349c5ecd1"
+      },
+      "touch-pen-deadline": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.008,
+        "log_sha256": "c5cda52d91450930369650304a23e7ba2e3fd65d208cbb81e45aa52c41f4088e"
+      }
+    },
+    "old_suite_count": 5,
+    "angle_hover_deadline_combinations": 816,
+    "first_attempt": {
+      "status": "FAIL new fixture missing initializer_list header; original 5 suites PASS",
+      "log_sha256": "b22f3784bb6d2f8f6bb9efbf42205518427a466db04870cfc408489d01fefd2b"
+    },
+    "preserved": [
+      "FC native 1904x3040 8 slots",
+      "FC HID report descriptor",
+      "original FC scan commands and checksum",
+      "recovery/sleep/stop/rotation"
+    ]
+  },
+  "fc_pen_charger_suspend_init": {
+    "status": "PASS real FC Session/PenHboostBridge hosted, real coil/GPIO/ADSP pending",
+    "command": "lab.py --tm100 --system /S --turnipmetal /T --pen-charger-out NEW",
+    "source_hashes": {
+      "PenChargerSession.h": "3fdaf4d10650380fbe8ab751d45490a9f76689f10d407ad473b7e5d5ac9409bc",
+      "ErhaiPenCharger.cpp": "92c23e2f5d99eeeff84ed940e581d924af29f3e9ccdea734e4ce12f7b36a8847",
+      "tests/pen_charger.cpp": "0ce322d8e4b2dac6484e3b3c62a89c0fb69583ce024910a0b4bcc5f19b8d22a9"
+    },
+    "suites": {
+      "erhai-pen-charger": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.868,
+        "log_sha256": "e563893ceea5ade4190c7b25b21a8006269de73edf715d8e36404c2e75058cb3"
+      }
+    },
+    "original_functions": 14,
+    "additional_functions": 2,
+    "first_attempt": {
+      "status": "FAIL new local mock asserted offState high, stock existing powerOff drives four lines low; upstream same-PD regression passed before local assertion",
+      "log_sha256": "414abc774c4442dde1a812af9afd0c45e288d2dbd9d5bcb8ad36a27487f73115"
+    },
+    "preserved": [
+      "FC original reset GPIO order",
+      "existing EPT/LVP and charger PD policy",
+      "no stale code=0 request to changed PD",
+      "no voltage calibration changes"
+    ]
+  },
+  "fc_sensor_notification_discovery": {
+    "status": "PASS actual FC callback/discovery source + original guarded C pipeline; target IOKit and sensor HW pending",
+    "command": "lab.py --tm100 --system /S --turnipmetal /T --sensor-out NEW",
+    "actual_source_hashes": {
+      "Sm8750Sensors.cpp": "f2ef3e4e68f014d2cb1da6cc29de04f8af477dfbde843bd61a87f45edfe66478",
+      "FcSensorWake.h": "b41a2618e843c783b34ea66c1aa04044d94586fbf065175fa9c428070b45d30d",
+      "SensorsGuard.c": "8f2e4d88410f013a69f754a30048ff70585e72031159edf2c618027ab00f656c",
+      "SensorsStream.c": "72418ef04e791a4744fe3fdcd782be048c3aa1a992725ad241645bd6a919f097",
+      "SensorsLoad.c": "98131e1fc54096cffefb488d55c228617e242ccaa4379eea1d09d119a2c3b561",
+      "SensorsPack.c": "92359204eafd700e1110ccd6864bbecb389f153fa59b222e37ba29e278ab7964"
+    },
+    "actual_callback_sha256": "5c82d84bb4d4681804e7f248fe4b09469d5705f8a013e3df5d41bb074059b735",
+    "upstream_host_fixture_sha256": "5d8adffd8f6c84e25a7c619e169b3aa6eb060dd2f41232a18d1c9e63efd54b30",
+    "suites": {
+      "sensors-lifecycle": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.074,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sensors-als-stream": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.921,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sensors-rotate-host": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 1.117,
+        "log_sha256": "bc38227ccf72ab51f91a8e468fd42683942fbffad5a597ab817621822630ed61"
+      },
+      "sensors-core-host": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 2.576,
+        "log_sha256": "f07111844abc9b9357e91912eaadddb5c5dafb38ce40635eca56d97ccf70beb7"
+      },
+      "sensor-notify-discovery": {
+        "status": "PASS",
+        "exit": 0,
+        "sanitizer_lines": 0,
+        "seconds": 0.008,
+        "log_sha256": "e91388f5a3f1619d1505807e30c52f134e56d6a56b41eb393b24501f2c5c5ad6"
+      }
+    },
+    "fallback_deadlines": 61,
+    "original_rotate_checks": 4917,
+    "original_wire_checks": 240009,
+    "original_fixed_checks": 1205161,
+    "original_orient_checks": 7591,
+    "preserved": [
+      "FC scalar ALS/guard/SG_OFF/pack validation",
+      "250ms/1000ms worker guard polling",
+      "class/provider fallback and retained services",
+      "reads real CoverConnected, no synthetic RGB readings"
+    ]
+  }
+}

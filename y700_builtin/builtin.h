@@ -55,23 +55,51 @@ static void nativeOnce(unsigned d){
     int started=runOnce(launch);
     note("Y700 lock panel start %s",started?"ok":"failed");
 }
-static int boardUpdate(CGDirectDisplayID d,enum Session state,int angle) {
+#ifdef Y700_MIRROR_TOUCH
+static int boardChoice(NSString *key,int fallback,int high) {
+    Boolean valid=false;
+    CFIndex n=CFPreferencesGetAppIntegerValue((__bridge CFStringRef)key,CFSTR(APP),&valid);
+    return valid && n>=0 && n<=high ? (int)n : fallback;
+}
+
+static void boardMirror(unsigned d,Y7Layout layout,unsigned source) {
+    int axes=0,crop=0;
+    if(layout.mirrored && y7layoutValid(layout)){
+        CFPreferencesAppSynchronize(CFSTR(APP));
+        // Do not reuse an external-source calibration when the internal
+        // screen supplies the desktop. Start with unmodified panel input.
+        int panel=source==d;
+        NSString *axisKey=panel?@"Y700PanelAxes%d":@"Y700MirrorAxes%d";
+        NSString *cropKey=panel?@"Y700PanelCrop%d":@"Y700MirrorCrop%d";
+        int requested=boardChoice([NSString stringWithFormat:axisKey,layout.angle],3,3);
+        crop=boardChoice([NSString stringWithFormat:cropKey,layout.angle],panel?1:0,1);
+        int external=source && source!=d && !CGDisplayIsBuiltin(source) && CGDisplayIsActive(source);
+        axes=y7mirrorAxes(layout,requested,external,external?degreesShown(source):-1);
+    }
+    y7sendcalibrated(layout,axes,crop);
+}
+
+#endif
+
+static int boardUpdate(Y7Layout layout,enum Session state) {
     uint64_t word=Y7_TAG;
-    if((state==DESKTOP || state==LOCKED) && angle==270 && gTouch.service){
+    if((state==DESKTOP || state==LOCKED) && layout.angle==270 && gTouch.service){
         long pen=-1;
         if(readNumber(gTouch.service,"ErhaiPenType",&pen) && pen==0)
-            word=y7read(d);
+            word=y7read(layout);
     }
     if(word!=Y7_TAG){
-        // A board engineering override for comparison on different system
-        // builds. No preference or manual configuration needed by default.
         Boolean valid=false;
         CFPreferencesAppSynchronize(CFSTR(APP));
+#ifdef Y700_MIRROR_TOUCH
+        if(CFPreferencesGetAppBooleanValue(CFSTR("Y700KeyboardPointerDisabled"),CFSTR(APP),NULL))
+            return y7sendbounds(Y7_TAG);
+#endif
         CFIndex mode=CFPreferencesGetAppIntegerValue(CFSTR("Y700PointerMode"),CFSTR(APP),&valid);
         if(!valid || mode<0 || mode>8)mode=0;
         word=panelRequest(word,nativePanelRunning(),(int)mode);
     }
-    return word==Y7_TAG ? y7publish(d,0) : y7sendbounds(word);
+    return y7sendbounds(word);
 }
 static Switch gBoardState={0};
 static int gBoardOld=-1,gBoardMapped=-1,gBoardTouchAngle=-1,gBoardInit=0;
@@ -86,15 +114,24 @@ static int boardTick(void){
     unsigned d=panelDisplay();
     int prior=gBoardPrevious[0] && !access(gBoardPrevious,F_OK);
     int asleep=d && CGDisplayIsAsleep(d);
-    enum Session session=prior || !d || !CGDisplayIsBuiltin(d) ? UNKNOWN : asleep ? ASLEEP : boardSession();
+    enum Session session=!d || !CGDisplayIsBuiltin(d) ? UNKNOWN : asleep ? ASLEEP : boardSession();
     int angle=session==UNKNOWN || asleep ? -1:degreesShown(d);
+    unsigned source=0;
+    Y7Layout layout=y7layoutSource(d,angle,&source);
+#ifdef Y700_MIRROR_TOUCH
+    if(layout.mirrored && degreesShown(d)!=angle)layout.angle=-1;
+    boardMirror(d,layout,source);
+#elif !defined(Y700_E_NATIVE)
+    y7sendview(layout);
+#endif
+    if(prior){session=UNKNOWN;angle=-1;}
     if(!gTouch.service)gBoardTouchAngle=-1;
     else if(angle>=0 && angle!=gBoardTouchAngle && pushTouch(angle))gBoardTouchAngle=angle;
     if(prior!=gBoardOld){
         note("Y700 built-in panel policy %s",prior?"inactive (previous agent installed)":"active");
         gBoardOld=prior;
     }
-    int tracking=prior?y7sendbounds(Y7_TAG):boardUpdate(d,session,angle);
+    int tracking=prior?y7sendbounds(Y7_TAG):boardUpdate(layout,session);
     if(gBoardMapped!=tracking){
         note("Y700 panel conversion %s",tracking?"on":"off");
         gBoardMapped=tracking;

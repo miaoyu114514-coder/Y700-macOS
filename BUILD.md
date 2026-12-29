@@ -1,6 +1,31 @@
-# Y700 TB322FU 构建说明
+# Y700 第四代构建说明
 
-本项目先用 v0.14.0 构建 TB322FU 板级基线，再用 v0.15.0 构建 TurnipMetal 版本。完整移植需要本地固件、匹配的 arm64e 对象和 macOS 构建输入。只想检查逻辑或构建键盘，可以跳过系统构建部分。
+## 当前 1.0.1 驱动源码
+
+默认入口是 [TM100](y700_turnipmetal/v100/INTEGRATION_101.md)。系统、TurnipMetal、Mesa 的提交固定在 [inputs.toml](y700_turnipmetal/v100/inputs.toml)。完整 Git 历史还用于读取原始板级驱动。请保留 Git 仓库，不要使用浅克隆或 GitHub 源码 ZIP。
+
+```bash
+python3 -B y700_turnipmetal/lab.py
+bash check.sh
+```
+
+第一条命令显示默认源码入口，第二条运行本地基础检查。准备好[固定输入](y700_turnipmetal/v100/INTEGRATION_101.md#从干净的-101-分支复验)后，可以分别验证配套的系统、图形和板级驱动。使用 Python 3.12 和 C++23，五个路径都指向独立的本地 Git 仓库。
+
+```bash
+inputs=(--system "$S" --turnipmetal "$T" --mesa "$M")
+board=(--legacy "$L" --elden "$E")
+python3 -Bu y700_turnipmetal/lab.py "${inputs[@]}" --report-dir ../tm100-report
+python3 -Bu y700_turnipmetal/lab.py "${inputs[@]}" "${board[@]}" --display-out ../tm100-display
+python3 -Bu y700_turnipmetal/lab.py "${inputs[@]}" "${board[@]}" --fc-source-root ../tm100-source
+```
+
+S 为一加 v1.0.1，T 为配套 TurnipMetal，M 为 Mesa。L 和 E 按[板级参考清单](y700_ci/baseline.toml)分别使用一加 v0.15.0 和 elden。输出路径每次使用新目录。生成源码要求本地修改已提交。Linux 主机可用 `Y700_HOST_CXX=clang++` 选择本地 Clang，需要安装对应版本的 ASan 和 UBSan 运行库。依赖 Apple 框架的显示测试仍需在 Mac 上执行。
+
+## 历史候选和早期板级基线
+
+国行 **TB322FC** 请使用 [TurnipMetal 03 空目录重建](y700_build/README.md)、[03 离线验收](y700_turnipmetal/RECOVERY-03.md)、[PowerKit 05](y700_powerkit/README.md) 和[外设候选](y700_turnipmetal/PORTS.md)。[公开主机测试](y700_ci/README.md)不需要厂包和系统镜像。
+
+本节先用 v0.14.0 构建 TB322FU 板级基线，再用 v0.15.0 构建 TurnipMetal 版本。完整移植需要本地固件、匹配的 arm64e 对象和 macOS 构建输入。只想检查逻辑或构建键盘，可以跳过系统构建部分。
 
 ## 不连接平板即可运行的检查
 
@@ -38,6 +63,12 @@ python3 Y700Keyboard/build.py
 ```sh
 python3 prepare_vendor.py /path/to/onepluspad-2pro-macos
 ```
+
+## 历史分区容量的边界
+
+`store_pages` 先扣除一页头部，再为数据页计算位图。逻辑盘仍需至少 64 GiB。以 4096 字节扇区计，64 GiB 数据需要 16,777,216 页、512 页位图和 1 页头。只有 64 GiB 的物理空间不够。FC 固定种子与分区预算不变。
+
+旧式分区恰好用尽最后一页位图且无富余页时，旧估算会少给 1 MiB。对于已经按较小逻辑容量准备的系统，请保留同一容量的原始材料。新上限不能证明旧盘可以改变尺寸，盘头、种子或布局不符时仍拒绝更新。
 
 ## 系统构建流程
 
@@ -112,3 +143,7 @@ python3 -B y700_sdhc/make_y700_sensor_pack.py \
 两条 VIG 管线各负责 952 × 3040 像素，共用 CTL0。原生尺寸下使用硬件垂直同步和多缓冲翻页，启动时检查图层布局、步幅和缓冲区。[刷新率时序表](y700_refresh/refresh_table.h) 定义各档的面板与 DPU 参数。[cgmodes.c](y700_refresh/cgmodes.c) 可在 macOS 上枚举显示模式，不带参数时只查询。
 
 [性能记录](y700_display/) 提供短时测试的原始统计。`measure.ps1` 仅适合已经开启 USB 调试 Shell 的测试机，运行前核对串口、图形用户与 UID。它会弹出临时移动窗口、短暂打开两项性能追踪并在采集结束后检查追踪状态。
+
+## 版本选择
+
+默认**源码**选择为 TM100 1.0.1：`python3 -B y700_turnipmetal/lab.py` 仅显示提示；固定公开输入必须由调用者明确提供。1.0 的固定依赖、源码导出、图形/板级联测和只读产物配对见 [Y700 TM100](y700_turnipmetal/v100/README.md)。提供 TM100 源码参数时可省略 `--tm100`。`--tm03`、既有 `--host-only` 回归和原有镜像制作/回读的参数仍走旧解析器；26C62/TM03 的历史构建方式未变。这套命令不会制作或刷写 1.0.1 系统。

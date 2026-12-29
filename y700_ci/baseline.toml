@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Last audited image set. The host report records the exact checkout under test separately.
+board = "TB322FC"
+stable_source = "5ba37e3d12d7f3119c71f4730e8dea6fef308fc7"
+upstream = "c5dee36fa8637bc6b558168fc0609f5ae8750547"
+# Public build inputs, independent of the recorded historical images.
+elden = "7852d821cf7c3cbd8ce0e70f8d89fdf22c5aaf76"
+toolkit_tag = ""  # No external toolkit is used to build these images.
+acceptance = "y700_turnipmetal/RECOVERY-03.md#第六轮复验"
+evidence = "offline-readback"
+hardware = "pending"
+
+[elden_inputs]
+"boards/elden/board.toml" = "3e3ee2a2a5b9c2da1a2a2a29079dce432c293ef1902e27b7a6ee147af4dbada5"
+"boards/elden/gop.toml" = "97aea0ae814e8a3b953496966f7bee19d53d566740d714fe5b980efcc6ad3e88"
+"patches/v0.15.0-elden/02-display-dpu-backlight.patch" = "2907815dc2f218956047311e82cf14a48f11e9a4ae9a6f846da730a26c8d08c8"
+"patches/v0.15.0-elden/03-touch-pen-vkbd.patch" = "a36e6b4625f553288ea62d013a448b993f5619dff8bf35fafc7b34786b170379"
+"patches/v0.15.0-elden/05-power-charge-thermal.patch" = "3065236d917fab2ded9ee5739acb7889d46d834b4a4089d694a75290f68b46f3"
+
+[boot_sha256]
+base = "a1ab4d09b9eaf2120cad3904b1e64d562978fdd39d2a2af775d38a52693c6702"
+safe = "e786bd022f7ae1fc3f67c851592120e6c2bee4ff5de0d9d145e70d2a951fded3"
+charge = "cb169272adea7bbb62039948cc347c3fe3ab9d66719211087f11984ec595fc1f"
+panel = "54be2545e58d476db6487bce25e18ef5995760d2e2571137adf30be78a1fe947"
+full = "5118012059241b2c8d310e6cf0594e4667ddc839581e300d0ac4996834700d97"

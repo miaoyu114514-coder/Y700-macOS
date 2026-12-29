@@ -6,7 +6,9 @@ from stage import *
 names='gpu-device gpu-bandwidth-votes gpu-opp-policy gpu-hang-recovery metal-hazards metal-retirement metal-notifications metal-coded-variants'.split()
 def run(name):
     with tempfile.TemporaryDirectory(dir=stage) as out:
-        cmd=commands[name].replace('c++ ','c++ -no-pie ')
+        cmd=commands[name]
+        if sys.platform.startswith('linux'):
+            cmd=cmd.replace('c++ ','c++ -no-pie ')
         p=sp.run(['bash','-euo','pipefail','-c',cmd],env=dict(os.environ,OUT=out),cwd=src,
                  stdout=sp.PIPE,stderr=sp.STDOUT,text=True,timeout=180)
         (stage/(name+'.log')).write_text(p.stdout)

@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
+"touch.report" = "触控与光标状态…";
+"touch.prefer" = "优先以内屏为镜像源";
+"touch.idle" = "等待双屏镜像";
+"touch.running" = "正在确认镜像源";
+"touch.already" = "内屏正在提供镜像画面";
+"touch.denied" = "未能切换，可关闭再开启内屏优先重试";
+"touch.unknown" = "未知";
+"touch.none" = "未镜像";
+"touch.external" = "镜像源为外屏";
+"touch.panel" = "镜像源为内屏";
+"touch.noTouch" = "暂时无法读取触控计数";
+"touch.noCursor" = "暂时无法读取光标计数";
+"touch.on" = "启用";
+"touch.off" = "停用";
+"touch.show" = "显示";
+"touch.hide" = "隐藏";
+"touch.viewport" = "视口 %u°，轴模式 %u";
+"touch.native" = "无视口补偿";
+"touch.counts" = "起按　直触 %u　键盘 %u　过滤 %u\n键盘转换区域 %@　%@";
+"touch.cursor" = "内屏光标层 %@　提交 %u / %u\nDPU 指令 %@　成功 %u / %u\n翻页失败 %u　光标锁存 %u\n回退成功 %u　回退失败 %u";
+"touch.note" = "数字从开机累计。光标两项按显示 / 隐藏排列，仅表示提交和指令。轴模式 0 原生，1 顺向，2 逆向。";

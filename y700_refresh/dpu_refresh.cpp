@@ -79,8 +79,8 @@ void osObjectRelease(void *obj)
 }
 
 #ifdef Y700_REFRESH_HOST_TEST
-uint32_t rd32(uintptr_t addr);
-void wr32(uintptr_t addr, uint32_t v);
+uint32_t rd32(uintptr_t);
+void wr32(uintptr_t, uint32_t);
 inline void dsb() {}
 #else
 inline uint32_t rd32(uintptr_t addr) {
@@ -141,14 +141,14 @@ bool ensureMapped() {
     return true;
 }
 
-// The two DSI controllers and both display interfaces must agree before
-// NativeGopDisplay publishes a successful timing change.
+// Protected by dpuFlipTransactionLock. Keep the last published rate
+// for the idle policy even while the timing shadow is unconfirmed.
+bool timingUnconfirmed = false;
 bool timingMatches(const y700refresh::HardwareMode &m) {
-    for (unsigned i = 0; i < 2; ++i) {
-        if (rd32(gRegs.intf[i] + kIntfVsyncPeriod) != m.intfVsyncPeriod() ||
-            rd32(gRegs.intf[i] + kIntfHsyncCtl) != m.intfHsyncCtl() ||
-            rd32(gRegs.dsi[i] + kDsiTotal) != m.dsiTotal()) return false;
-    }
+    for (unsigned i = 0; i < 2; ++i)
+        if (rd32(gRegs.intf[i]+kIntfVsyncPeriod) != m.intfVsyncPeriod() ||
+            rd32(gRegs.intf[i]+kIntfHsyncCtl) != m.intfHsyncCtl() ||
+            rd32(gRegs.dsi[i]+kDsiTotal) != m.dsiTotal()) return false;
     return true;
 }
 
@@ -184,14 +184,6 @@ IOReturn applyRefreshHz(uint32_t hz) {
         return kIOReturnNotReady;
     }
 
-    // If hardware already matches the target timing, just record and return success.
-    if (gRegs.currentHz && !(rd32(gRegs.ctl0 + kCtlFlush) & kCtlFlushIntfPeriph) &&
-        timingMatches(*m)) {
-        gRegs.currentHz = hz;
-        IOLockUnlock(lock);
-        return kIOReturnSuccess;
-    }
-
     const uint64_t t0 = nowUs();
 
     // 1. Drain any pending CTL0 flush (up to 25 ms).
@@ -199,10 +191,15 @@ IOReturn applyRefreshHz(uint32_t hz) {
         if (!(rd32(gRegs.ctl0 + kCtlFlush) & 0xffffffffu)) break;
         IODelay(200);
     }
-
     if (rd32(gRegs.ctl0 + kCtlFlush)) {
         IOLockUnlock(lock);
+        IOLog("Y700RefreshDPU: previous flush pending, skipping %u Hz\n", hz);
         return kIOReturnNotReady;
+    }
+    if (!timingUnconfirmed && timingMatches(*m)) {
+        gRegs.currentHz = hz;
+        IOLockUnlock(lock);
+        return kIOReturnSuccess;
     }
 
     // 2. Wait for a safe active-scanout window (lines 120..2500) so all DSI + INTF writes
@@ -214,14 +211,15 @@ IOReturn applyRefreshHz(uint32_t hz) {
         if (curLine >= 120u && curLine <= 2500u) break;
         IODelay(50);
     }
-
     if (curLine < 120u || curLine > 2500u) {
         IOLockUnlock(lock);
+        IOLog("Y700RefreshDPU: missed scanout window, skipping %u Hz\n", hz);
         return kIOReturnNotReady;
     }
 
     // 3. Program DSI0 & DSI1 double-buffered video timing shadow (matches msm_drm.ko
     //    dsi_ctrl_async_timing_update -> dsi_ctrl_hw_cmn_set_timing_db(1) + set_video_timing).
+    timingUnconfirmed = true;
     const uint32_t dsiActV = m->dsiActiveV();
     const uint32_t dsiTot = m->dsiTotal();
     for (unsigned i = 0; i < 2; ++i) {
@@ -279,7 +277,9 @@ IOReturn applyRefreshHz(uint32_t hz) {
     // 7. Ensure at least one VSync edge has passed before clearing DSI_VIDEO_TIMING_DB_MODE
     //    (mirrors msm_drm.ko dsi_conn_post_kickoff -> dsi_ctrl_timing_db_update(false)).
     uint32_t frameAfter = rd32(gRegs.intf[0] + kIntfFrameCount);
-    for (unsigned i = 0; i < 80 && frameAfter == frameBefore; ++i) {
+    // At 60 Hz the next edge can be 16.7 ms away. Do not add a second
+    // wait after a failed 40 ms flush.
+    for (unsigned i = 0; latched && i < 80 && frameAfter == frameBefore; ++i) {
         IODelay(250);
         frameAfter = rd32(gRegs.intf[0] + kIntfFrameCount);
     }
@@ -291,21 +291,20 @@ IOReturn applyRefreshHz(uint32_t hz) {
     const uint32_t rbPeriod = rd32(gRegs.intf[0] + kIntfVsyncPeriod);
     const uint32_t rbDsiTot = rd32(gRegs.dsi[0] + kDsiTotal);
     const uint32_t elapsedUs = static_cast<uint32_t>(nowUs() - t0);
-    const bool applied = latched && frameAfter != frameBefore && timingMatches(*m);
-    // After a failed latch the shadow registers alone cannot prove scanout.
-    // The next request must commit a fresh transaction.
-    gRegs.currentHz = applied ? hz : 0;
+    const bool confirmed = latched && frameAfter != frameBefore && timingMatches(*m);
+    timingUnconfirmed = !confirmed;
+    if (confirmed) gRegs.currentHz = hz;
 
     IOLockUnlock(lock);
 
     IOLog("Y700RefreshDPU: %u Hz latched=%u %u us line=%u frame=%u->%u period=%08x dsi=%08x pfetch=%08x\n",
           hz, unsigned(latched), elapsedUs, curLine, frameBefore, frameAfter, rbPeriod, rbDsiTot, progFetch);
-    return applied ? kIOReturnSuccess : kIOReturnNotReady;
+    return confirmed ? kIOReturnSuccess : kIOReturnNotReady;
 }
 
 } // namespace
 
-// The caller is Sm8750Dpu::callPlatformFunction in the selected build.
+// Hook replacing Sm8750Dpu::callPlatformFunction's call to sm8750dpu::vsyncFunction (PC 0xb48).
 extern "C" bool y700_dpu_vsync_or_refresh(const void *name, void *p1, IOReturn *result) {
     if (name && osSymbolIsEqualTo(name, "Sm8750DpuSetRefreshHz")) {
         const uint32_t hz = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p1));

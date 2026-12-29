@@ -1,0 +1,317 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Each name resolves to exactly one public compile + executable in the pinned upstream.
+upstream = [
+    "keyboard-cover-state", "keyboard-gestures", "keyboard-native-trackpad",
+    "keyboard-layout", "keyboard-touchpad-wire", "touch-stylus", "touch-native", "touch-irq",
+    "touch-wake", "touch-display-sync", "touch-spi-timing", "input-buttons", "pmic-irq",
+    "sm8750-policy", "bluetooth-uart-irq", "bluetooth-h4-decoder-replay", "bluetooth-h4-att-mtu-replay",
+    "camera-extension-isp", "audio-data-source", "audio-output-volume", "audio-speaker-route",
+    "audio-driver-host", "audio-device-controls", "audio-gpr", "audio-audioreach", "audio-sequence",
+    "audio-control-wire", "audio-device-timing", "audio-aw88261-sysst",
+    "dp-d0", "dp-d6-handoff", "dp-edid-aux-stress", "dp-wcd-port",
+    "gpu-sm8750-power", "gpu-sm8750-rpmh", "gpu-bin-selection", "gpu-idle", "gpu-ceiling",
+    "power-battmgr", "power-wire", "power-charge", "power-controls", "power-smc",
+    "power-reserve", "power-telemetry", "power-source", "power-seam", "power-ucsi-contract",
+    "power-ucsi-init", "adsp-glink-return", "power-pen-link", "sensors-lifecycle", "sensors-als-stream",
+    "sensors-condition-watch", "thermal-channels", "torch-core", "wifi-pcie-sleep",
+    "ufs-root-publication", "ufs-sleep-clocks", "ufs-smmu-takeover",
+    "usb-acm-rx", "usb-ncm", "usb-smmu-stream", "usb-handoff", "usb-idle",
+    "usb-host-lifecycle", "usb-host-dock-power", "usb-host-session", "usb-host-lpm-ucsi",
+    "smmu-dram-stage1", "thermald-notify-map", "gop-shot", "display-swap-timeline",
+    "metal-hazards", "metal-retirement", "metal-notifications", "metal-coded-variants",
+    "ufs-async-queue", "ufs-reset", "ufs-auto-hibern8", "ufs-coherent-dma",
+    "video-irq", "block-barrier", "usb-hid-input", "usb-host-common-irq", "usb-host-ucsi",
+    "usb-host-smmu-identity", "usb-host-xhci-reg64",
+]
+
+# Compound checks keep the project's own build and run sequence. No --kernel,
+# --ports or full PowerKit link here: those have additional local prerequisites.
+[groups.gates]
+early-display = "python3 -B y700_ci/test_early_framebuffer.py"
+fc-touch = "python3 -Bu y700_ci/models.py touch-native"
+fc-store = "python3 -Bu y700_ci/models.py ramblock-persist-system"
+installer-socket = "python3 -B -Werror y700-macos/tests/installer/test_erhai_net.py"
+installer-reads = "python3 -B -Werror y700-macos/tests/installer/test_read_replies.py"
+boot-menu = "python3 -B y700-macos/boot/menu/test_config.py"
+toolkit-archive = "python3 -B y700_ci/test_toolkit_archive.py"
+release-fetch = "python3 -B y700_build/test_release_fetch.py"
+fdt-read = "python3 -B y700_build/test_fdt_read.py"
+host-tools = "python3 -B y700_build/test_host_tools.py"
+inventory = "python3 -B y700_ci/test_inventory.py"
+a830 = "python3 -Bu y700_ci/host_models.py a830"
+sensors = "python3 -Bu y700_ci/host_models.py sensors"
+portable = "python3 -Bu y700_ci/host_models.py portable"
+policy = "python3 -B y700_ci/test_gates.py"
+repository = "bash check.sh"
+factory = "python3 -B y700_build/test_build.py"
+products = "python3 -B y700_build/test_products.py"
+unitoolkit = "python3 -B UniToolKit/test_unitoolkit.py"
+
+[groups.control]
+thermal = 'Y700_BUILD_OUT="$OUT" bash y700_perf/build.sh'
+tm02 = "python3 -Bu y700_turnipmetal/lab.py --host-only"
+cold02 = "python3 -B y700_ci/models.py cold02"
+
+[groups.tm03]
+legacy-metal = 'Y700_UPSTREAM="$PWD/../turnip-upstream-015" Y700_METAL_STAGE="$OUT" python3 -Bu y700_metal/test_upstream.py'
+rpmh = "python3 -B y700_ci/test_rpmh_link.py"
+screen-policy = "python3 -B y700_turnipmetal/test_screen_policy.py"
+metal-candidate = "python3 -B y700_turnipmetal/metal_candidate/test_candidate.py"
+color = "python3 -B y700_turnipmetal/test_color.py"
+board = "python3 -Bu y700_ci/models.py tm03-board"
+media = "python3 -Bu y700_ci/models.py tm03-media"
+gpu = "python3 -Bu y700_ci/models.py tm03-gpu"
+display = "python3 -Bu y700_ci/models.py tm03-display"
+open-gop = "python3 -B y700_turnipmetal/media_tests/run.py"
+stream = "python3 -B y700_turnipmetal/media_tests/test_stream.py"
+
+[groups.ports]
+playback = "python3 -Bu y700_headset/test_playback.py"
+sleep-clock = "python3 -B y700_turnipmetal/test_sleep_clock.py"
+dp-guard = "python3 -B y700_dp/test_dp_guard.py"
+dtim = "python3 -B y700_perf/wifi/test_dtim.py"
+bluetooth = "python3 -Bu y700_ci/models.py bluetooth"
+bt-worker = "python3 -Bu y700_ci/test_bt_worker.py"
+ufs = "python3 -B y700_ufs/write_booster.py"
+touch = "python3 -B y700_touch_dma/candidate.py"
+pan = "bash y700_dual/test_pan.sh"
+reconnect = "python3 -B y700_dual/test_reconnect.py"
+telemetry = "bash y700_dual/test_power_telemetry.sh --estimates"
+battery = "bash y700_dual/test_power_telemetry.sh"
+camera = "python3 -B y700_ci/models.py camera"
+wifi = "python3 -B y700_ci/models.py wifi"
+
+[groups.powerkit]
+i3 = "python3 -Bu y700_refresh/test_f11.py"
+controls = "python3 -B y700_peripherals/test_controls.py"
+cold03 = "python3 -B y700_ci/models.py cold03"
+refresh = "python3 -B y700_ci/models.py refresh"
+menu = "python3 -B y700_ci/models.py menu"
+charge = "python3 -B y700_charge/test.py"
+esp = "python3 -B y700_esp/build.py"
+ota = "bash y700_ota/test.sh"
+
+[groups.candidates]
+adsp-scope = "python3 -B y700-macos/drivers/soc/audio/tests/test_compile.py"
+vote-link = "python3 -Bu y700_turnipmetal/test_vote_link.py"
+ring-inputs = "python3 -Bu y700_turnipmetal/scheduler/test_inputs.py"
+ring-base15 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage base15"
+ring-fix15 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage fix15"
+ring-dual16 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage dual16"
+ring-quad17 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage quad17"
+ring-flags16 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage flags16"
+ring-isolate17 = "python3 -Bu y700_turnipmetal/scheduler/run.py --stage isolate17"
+panel144 = "python3 -B y700_ci/models.py panel144"
+cold144 = "python3 -B y700_ci/models.py cold144"
+burst = "python3 -B y700_touch_dma/candidate.py --touch-dma-burst"
+gpio = "python3 -B y700_touch_dma/candidate.py --touch-gpio-control"
+ufs-read = "python3 -B y700_perf/ufs_read/test.py"
+ufs-delivery = "python3 -B y700_perf/ufs_delivery/test.py"
+wifi-tx = "python3 -B y700_perf/wifi/test.py"
+
+[groups.tm100]
+chain = "python3 -Bu y700_ci/tm100.py chain"
+display = "python3 -Bu y700_ci/tm100.py display"
+reference = "python3 -Bu y700_ci/tm100.py reference"
+aggregate = "python3 -Bu y700_ci/tm100.py aggregate"
+
+# Indirect inputs to compound jobs. Direct script names come from the commands.
+[inputs]
+"tm03.legacy-metal" = ["y700_metal/test_upstream.py", "y700_metal/stage.py"]
+"tm100.chain" = [
+    "y700_turnipmetal/v100/",
+    "y700_turnipmetal/v100/test_fc_chain.py", "y700_turnipmetal/v100/test_driver_contract_gate.py",
+    "y700_turnipmetal/v100/test_stage_inventory.py", "y700_turnipmetal/v100/test_target_object.py",
+    "y700_turnipmetal/v100/test_bundle.py"
+]
+"tm100.aggregate" = ["y700_turnipmetal/v100/", "y700_ci/test_bt_worker.py", "y700_ci/test_bt_fifo.inc"]
+"tm100.display" = ["y700_turnipmetal/", "y700_dp/", "UniToolKit/unitoolkit/cli.py"]
+"tm100.reference" = [
+    "y700_turnipmetal/v100/reference_display_fix.py", "y700_turnipmetal/v100/panel_color_replay.py",
+    "y700_turnipmetal/v100/portrait_replay.py", "y700_turnipmetal/v100/legacy_replay_contract.py",
+    "y700_turnipmetal/v100/inputs.toml", "y700_turnipmetal/v100/portrait_encode.py",
+    "y700_turnipmetal/v100/video_candidate.py", "y700_turnipmetal/v100/panel_color.py"
+]
+"gates.early-display" = [
+    "y700_ci/early_framebuffer.py", "y700_ci/elden.py", "y700_ci/baseline.toml",
+    "UniToolKit/unitoolkit/packaging.py", "y700_esp/firmware.py", "y700_turnipmetal/DpExtTm03.h",
+    "y700-macos/boot/adt/unixnu/devicetree.py", "y700-macos/boot/darwin/DarwinLoader.c",
+    "y700-macos/boot/darwin/DarwinBoot/BootArgs.h", "y700-macos/boards/erhai/gop.toml",
+    "y700-macos/firmware/erhai/uefi-erhai.patch", "y700-macos/drivers/soc/display/NativeGopDisplay/",
+]
+"gates.fc-touch" = [
+    "y700-macos/tests/host-tests.toml", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/drivers/board/erhai/touch/tests/native-touch.cpp", "y700-macos/drivers/board/erhai/touch/board-header.py",
+    "y700-macos/drivers/board/erhai/touch/", "y700-macos/drivers/common/include/TouchRotation.h",
+]
+"gates.fc-store" = [
+    "y700-macos/tests/host-tests.toml", "y700-macos/drivers/common/ramblock/tests/persist_system.cpp",
+    "y700-macos/drivers/common/ramblock/", "y700-macos/image/packed_ramdisk.py", "y700-macos/image/system_disk.py",
+    "y700-macos/tools/installer/",
+]
+"gates.installer-socket" = ["y700-macos/boot/installer/erhai-net"]
+"gates.installer-reads" = [
+    "y700-macos/boot/installer/erhai-net", "y700-macos/boot/installer/server",
+    "y700-macos/tools/installer/", "y700-macos/image/system_disk.py",
+    "y700-macos/tests/installer/test_install.py", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/boot/menu/config.py",
+]
+"gates.boot-menu" = [
+    "y700-macos/tools/installer/layout.py",
+    "y700-macos/boot/menu/config.py", "y700-macos/boot/menu/__init__.py", "y700-macos/boards/erhai/board.toml",
+]
+"candidates.adsp-scope" = [
+    "y700-macos/drivers/soc/audio/", "y700-macos/drivers/soc/audio-input/", "y700-macos/drivers/soc/adsp/",
+    "y700-macos/drivers/soc/power/", "y700-macos/drivers/soc/wifi/", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/tools/build-support/", "y700-macos/tools/build", "y700-macos/pins/audio.lock.toml",
+]
+"tm03.rpmh" = [
+    "y700_ci/test_rpmh_link.cpp", "y700_ci/test_rpmh_link.c", "y700_turnipmetal/tm03.py",
+    "y700_camera/", "y700-macos/drivers/soc/camera/", "y700-macos/drivers/soc/video/", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/drivers/common/include/Sm8750RpmhVote.h", "y700-macos/drivers/soc/gpu/",
+]
+"gates.toolkit-archive" = [
+    "UniToolKit/", "VERSION", "NOTICE", "LICENSES/LicenseRef-MITNC-1.1.txt",
+    "y700-macos/drivers/soc/sensors/make-erhai-sensor-pack.py", "y700_sdhc/make_y700_sensor_pack.py",
+]
+"gates.release-fetch" = ["y700_build/fetch.py", "y700_build/pipeline.py"]
+"gates.fdt-read" = [
+    "y700_build/test_fdt_read.c", "y700-macos/boot/darwin/ErhaiMemoryFdt.c", "y700-macos/boot/darwin/ErhaiMemoryFdt.h",
+    "y700-macos/tests/boot/test_dynamic_memory.py", "y700-macos/tests/boot/memory_oracle.py",
+    "y700-macos/tools/erhai-memory.py", "y700-macos/boards/erhai/board.toml", "y700-macos/boards/erhai/erhai.dts",
+]
+"tm03.screen-policy" = [
+    "y700_turnipmetal/test_screen_policy.cpp", "y700_turnipmetal/Wait.inc", "y700_turnipmetal/VideoWait.inc",
+    "y700_turnipmetal/Frame.h", "y700_turnipmetal/display.py", "y700_turnipmetal/DpExtTm03.h",
+]
+"powerkit.controls" = [
+    "y700_peripherals/desktop.py", "y700_peripherals/additions.py", "y700_peripherals/test_torch_menu.m",
+    "y700_peripherals/test_popover.m", "y700_powerkit/PopoverFit.inc",
+    "y700_peripherals/test_hall.c", "y700_peripherals/test_panel.cpp", "y700_peripherals/panel.cpp",
+    "y700_peripherals/Hall.h", "y700_av/backlight.cpp", "y700-macos/userland/menubar/",
+    "y700-macos/drivers/soc/torch/", "y700-macos/drivers/soc/sensors/",
+]
+"candidates.vote-link" = [
+    "y700_turnipmetal/test_vote_link.cpp", "y700_turnipmetal/Bandwidth.inc", "y700_turnipmetal/Bandwidth.h",
+    "y700_turnipmetal/thermal.py", "y700_turnipmetal/tm03.py", "y700_turnipmetal/scheduler/sources.py", "y700_ci/comparison.py",
+]
+"gates.inventory" = ["y700_ci/inventory.py", "y700_ci/suites.toml", "y700_ci/run.py"]
+"gates.policy" = ["y700_ci/", "README.md"]
+"gates.factory" = ["y700_build/", "y700-macos/image/system_disk.py", "y700-macos/image/packed_ramdisk.py",
+                   "y700-macos/tools/installer/"]
+"gates.products" = ["y700-macos/tests/build/test_build_cache.py", "y700-macos/tools/", "y700-macos/drivers/", "y700-macos/boards/", "y700-macos/pins/"]
+"gates.a830" = ["y700_ci/host-a830.patch"]
+"gates.sensors" = ["y700_ci/host-sensors.patch"]
+"gates.portable" = ["y700_ci/host-portable.patch"]
+"gates.repository" = [
+    "Y700Keyboard/test_keys.c", "y700_peripherals/test_mirror.c", "y700_peripherals/test_release.py",
+    "y700_dual/test.py", "y700_dual/test_ppm.py", "y700_power/test.cpp", "y700_native/test.cpp",
+    "y700_native/test_geometry.cpp", "y700_native/test_integration.cpp", "y700_builtin/test.cpp",
+    "y700_metal/test_modes.cpp", "y700_metal/gop.cpp", "y700_refresh/dpu_refresh.cpp",
+    "y700_refresh/test_refresh.cpp", "y700_refresh/test_switch.cpp", "y700_sdhc/test_sdhc.cpp",
+    "y700_sdhc/test_aks.cpp", "y700_sdhc/test_torch.cpp",
+]
+"control.thermal" = ["y700_perf/build.sh", "y700_perf/test.cpp", "y700_perf/policy/tests.cpp"]
+"ports.bluetooth" = [
+    "y700-macos/drivers/soc/bluetooth/tests/hci_shim.cpp", "y700-macos/drivers/soc/bluetooth/tests/sleep_resume_host.cpp",
+    "y700-macos/drivers/soc/bluetooth/", "y700_ci/test_bt_park.inc",
+    "y700-macos/drivers/soc/wifi/board-header.py", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/drivers/common/geni/GeniSerial.h", "y700-macos/tests/host-tests.toml",
+]
+"ports.bt-worker" = [
+    "y700-macos/drivers/soc/bluetooth/", "y700_ci/test_bt_fifo.inc",
+    "y700-macos/drivers/soc/wifi/board-header.py", "y700-macos/boards/erhai/board.toml",
+    "y700-macos/drivers/common/geni/GeniSerial.h", "y700-macos/tests/host-tests.toml",
+]
+"ports.dtim" = ["y700-macos/drivers/soc/wifi/", "y700_perf/wifi/test_dtim.cpp"]
+"ports.wifi" = ["y700-macos/drivers/soc/wifi/", "y700-macos/tests/host-tests.toml",
+                "y700-macos/boards/erhai/board.toml", "y700-macos/drivers/common/include/"]
+"ports.pan" = ["y700_dual/test_pan.cpp"]
+"ports.reconnect" = ["y700_dual/test_reconnect.cpp"]
+"ports.telemetry" = ["y700_dual/test_power_telemetry.cpp", "y700_dual/BatteryUpdates.h", "y700_dual/power_telemetry.py",
+                     "y700-macos/drivers/soc/power/"]
+"ports.battery" = ["y700_dual/test_power_telemetry.cpp", "y700_dual/BatteryUpdates.h", "y700_dual/power_telemetry.py",
+                   "y700-macos/drivers/soc/power/"]
+"ports.camera" = ["y700-macos/drivers/common/include/Sm8750RpmhVote.h", "y700_camera/", "y700_camera/calibrated/test.cpp", "y700_camera/calibrated/test_cmio.m", "y700_camera/calibrated/test_cmio.py"]
+"ports.touch" = ["y700_touch_dma/test_firmware_file.cpp", "y700-macos/drivers/board/erhai/touch/",
+                 "y700-macos/boards/erhai/board.toml", "y700_ci/elden.py", "y700_ci/baseline.toml",
+                 "y700_touch_dma/test_start.cpp", "y700_touch_dma/test_report.c", "y700_touch_dma/",
+                 "y700_touch_dma/test_firmware.cpp", "y700_touch_dma/test_lifecycle.cpp",
+                 "y700_touch_dma/test_frames.cpp", "y700_touch_dma/test_route.cpp", "y700_touch_dma/test_transport.cpp"]
+"powerkit.menu" = ["y700_powerkit/test_menu.m", "y700_powerkit/test_usb_locale.py"]
+"powerkit.cold03" = ["y700_powerkit/test_platform.cpp", "y700_powerkit/test_scanout.cpp", "y700_powerkit/test_transition.cpp"]
+"powerkit.i3" = ["y700_refresh/f11.py", "y700_refresh/i3-vsync.patch", "y700_refresh/dpu_refresh.cpp",
+                 "y700_refresh/test_f11.cpp", "y700_refresh/test_forward.inc", "y700_refresh/test_switch.cpp"]
+"powerkit.refresh" = ["y700_turnipmetal/test_modes.cpp", "y700_turnipmetal/refresh.py",
+                      "y700_refresh/dpu_refresh.cpp", "y700_refresh/gop_refresh.cpp", "y700_refresh/i3-vsync.patch"]
+"powerkit.charge" = ["y700_charge/test_board.cpp", "y700_dual/BatteryUpdates.h", "y700_dual/power_telemetry.py",
+                      "y700_dual/test_power_telemetry.cpp"]
+"powerkit.esp" = ["y700_esp/test_disk.cpp"]
+"powerkit.ota" = ["y700_ota/", "y700_ota/tests/main.swift", "y700-macos/firmware/boot-manager/tests/test_boot_manager.c"]
+"tm03.board" = [
+    "y700_turnipmetal/test_pd_ports.inc", "y700_turnipmetal/dock_sleep.py", "y700_dual/PanReconnect.h",
+    "y700_turnipmetal/test_board_firmware.py", "y700_turnipmetal/test_video_firmware.py",
+    "y700_turnipmetal/test_gpu_boot.py", "y700_turnipmetal/test_gpu_boot.cpp", "y700_turnipmetal/test_panel_board.py",
+    "y700_turnipmetal/test_refresh_table.py", "y700_turnipmetal/test_dock_idle.py", "y700_turnipmetal/test_dock_idle.cpp",
+    "y700_turnipmetal/test_dock_domain.py", "y700_turnipmetal/test_dock_domain.cpp", "y700_dual/test_loan.cpp",
+    "y700_turnipmetal/test_usb_route.py", "y700_turnipmetal/test_usb_route.cpp", "y700_turnipmetal/test_texture.py",
+    "y700_turnipmetal/test_texture.mm", "y700_turnipmetal/test_texture_bundle.py", "y700_turnipmetal/texture_bundle.py",
+]
+"tm03.media" = [
+    "y700_turnipmetal/test_vpu.inc", "y700_turnipmetal/test_vpu_runtime.inc", "y700_turnipmetal/vpu.py",
+    "y700-macos/drivers/soc/video/", "y700-macos/drivers/common/mdt/", "y700-macos/drivers/common/scm/",
+    "y700_touch_dma/Kernel.h", "y700_turnipmetal/board_firmware.py",
+    "y700-macos/drivers/common/include/Sm8750RpmhVote.h",
+    "y700_turnipmetal/media_tests/test_start.inc", "y700_turnipmetal/open_gop.patch",
+    "y700_turnipmetal/tm03.py", "y700_turnipmetal/test_vpu.py", "y700_turnipmetal/test_thermal.py",
+    "y700_turnipmetal/test_thermal.cpp", "y700_turnipmetal/test_bandwidth.cpp", "y700_turnipmetal/test_shot.cpp",
+    "y700_turnipmetal/test_shot_client.c", "y700_turnipmetal/test_governor.cpp", "y700_turnipmetal/test_governor.py",
+]
+"tm03.open-gop" = ["y700_turnipmetal/media_tests/", "y700_turnipmetal/vpu.py",
+                    "y700-macos/drivers/soc/video/", "y700_turnipmetal/tm03.py", "y700_turnipmetal/open_gop.patch"]
+"tm03.stream" = ["y700_turnipmetal/vpu.py", "y700_turnipmetal/open_gop.patch", "y700_turnipmetal/tm03.py", "y700-macos/drivers/soc/video/"]
+"tm03.color" = ["y700_turnipmetal/test_panel_power.cpp", "y700_turnipmetal/test_color.cpp", "y700_turnipmetal/display.py",
+                "y700_powerkit/patch_display.py", "y700_powerkit/cold.py", "y700-macos/drivers/soc/display/"]
+"tm03.metal-candidate" = ["y700_turnipmetal/metal_candidate/", "y700_turnipmetal/texture_driver.py", "y700_turnipmetal/texture_bundle.py"]
+"tm03.gpu" = ["y700_turnipmetal/test_frame.cpp", "y700_turnipmetal/lab.py"]
+"tm03.display" = [
+    "y700_turnipmetal/ModeBlock.inc", "y700_turnipmetal/test_dp_modes.inc", "y700_dp/live.py",
+    "y700_turnipmetal/test_panel_frames.c", "y700-macos/userland/bench/erhai-bench.c",
+    "y700_turnipmetal/display.py", "y700_turnipmetal/panel.py", "y700_turnipmetal/DpBank.inc", "y700_turnipmetal/external.py",
+    "y700_turnipmetal/test_panel.cpp", "y700_turnipmetal/test_panel_writes.cpp", "y700_turnipmetal/test_boot_reply.cpp", "y700_turnipmetal/test_windows.cpp",
+    "y700_turnipmetal/test_readout.cpp", "y700_turnipmetal/test_external.cpp", "y700_turnipmetal/test_dp_stop.py",
+    "y700_turnipmetal/test_bands.cpp", "y700_turnipmetal/test_bands.py", "y700_turnipmetal/test_cursor_queue.py",
+    "y700_turnipmetal/test_cursor_queue.cpp", "y700_turnipmetal/test_cursor_dirty.py", "y700_turnipmetal/test_cursor_dirty.cpp",
+    "y700_dp/test_worker.cpp", "y700_dp/test_wide.py", "y700_dp/test_dock_sleep.cpp",
+]
+"candidates.wifi-tx" = ["y700-macos/drivers/soc/wifi/", "y700_perf/wifi/"]
+"ports.ufs" = ["y700_ufs/", "y700-macos/drivers/soc/ufs/"]
+"candidates.ufs-delivery" = ["y700_perf/ufs_delivery/", "y700_perf/ufs_delivery/test_stack.cpp", "y700-macos/drivers/soc/ufs/UfsAsyncQueue.h"]
+"ports.dp-guard" = [
+    "y700_dp/test_dp_guard.cpp", "y700_dp/live.py", "y700_dp/prepare.py", "y700_dp/external_patch.py",
+    "y700_dp/LiveDock.h", "y700_dp/DockRegisters.inc", "y700_usb3/coexist/", "y700_usb3/dp_audio/",
+    "y700_turnipmetal/display.py", "y700_turnipmetal/external.py", "y700_turnipmetal/DpOutputPolicyTm03.h",
+]
+"ports.sleep-clock" = ["y700_turnipmetal/test_sleep_clock.cpp", "y700_turnipmetal/dock_sleep.py", "y700_charge/", "y700-macos/drivers/soc/power/"]
+"ports.playback" = ["y700_headset/test_playback.cpp", "y700_headset/", "y700_usb3/dp_audio/", "y700-macos/drivers/soc/audio/"]
+"candidates.gpio" = ["y700_touch_dma/", "y700-macos/drivers/board/erhai/touch/",
+                      "y700-macos/boards/erhai/board.toml", "y700_ci/elden.py", "y700_ci/baseline.toml"]
+"candidates.burst" = ["y700_touch_dma/", "y700-macos/drivers/board/erhai/touch/",
+                      "y700-macos/boards/erhai/board.toml", "y700_ci/elden.py", "y700_ci/baseline.toml"]
+"candidates.ring-inputs" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py"]
+"candidates.ring-base15" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"candidates.ring-fix15" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"candidates.ring-dual16" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"candidates.ring-quad17" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"candidates.ring-flags16" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"candidates.ring-isolate17" = ["y700_turnipmetal/scheduler/", "y700_ci/comparison.py", "y700_turnipmetal/scheduler/test_device.cpp", "y700_turnipmetal/scheduler/test_finish.mm", "y700_turnipmetal/scheduler/test_irq.cpp", "y700_turnipmetal/scheduler/test_power.cpp"]
+"gates.unitoolkit" = ["UniToolKit/", "VERSION", "NOTICE", "LICENSES/LicenseRef-MITNC-1.1.txt"]
+"gates.host-tools" = ["y700-macos/tools/build", "y700-macos/tools/build-support/preflight.py",
+                      "y700-macos/tools/build-support/product_cache.py", "y700-macos/tools/build-support/Dockerfile",
+                      "y700-macos/tools/build-support/desktop.py", "y700-macos/image/root_inputs.py",
+                      "y700-macos/image/system-cryptex.sh", "y700-macos/image/build_volumes.py",
+                      "y700-macos/image/apfs-tools/scripts/", "y700-macos/image/patches/", "y700-macos/boot/menu/config.py",
+                      "y700-macos/pins/apple.lock.toml", "y700-macos/pins/kernel-build.lock.toml",
+                      "y700-macos/pins/image-tools.lock.toml", "y700-macos/boards/erhai/board.toml",
+                      "build_y700_macos.py", "y700-macos/image/system_disk.py", "y700-macos/tools/build-support/volumes.py",
+                      "y700-macos/tools/installer-pack", "y700-macos/tools/installer/"]

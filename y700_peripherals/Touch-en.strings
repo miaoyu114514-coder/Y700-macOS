@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
+"touch.report" = "Touch and cursor status…";
+"touch.prefer" = "Prefer built-in display as mirror source";
+"touch.idle" = "Waiting for a mirrored display";
+"touch.running" = "Checking mirror source";
+"touch.already" = "Mirroring from the built-in display";
+"touch.denied" = "Could not switch. Turn the preference off and on to retry.";
+"touch.unknown" = "Unknown";
+"touch.none" = "No mirroring";
+"touch.external" = "External source";
+"touch.panel" = "Panel source";
+"touch.noTouch" = "Touch counters unavailable";
+"touch.noCursor" = "Cursor counters unavailable";
+"touch.on" = "On";
+"touch.off" = "Off";
+"touch.show" = "Show";
+"touch.hide" = "Hide";
+"touch.viewport" = "Viewport %u°, axes %u";
+"touch.native" = "No viewport compensation";
+"touch.counts" = "Starts   Direct %u   Keyboard %u   Filtered %u\nKeyboard region %@   %@";
+"touch.cursor" = "Cursor layer %@   Submitted %u / %u\nDPU request %@   Succeeded %u / %u\nFailed flips %u   Latched %u\nFallbacks %u   Failed fallbacks %u";
+"touch.note" = "Totals since startup. Cursor pairs count show / hide requests, not physical visibility. Axes 0 native, 1 forward, 2 reverse.";

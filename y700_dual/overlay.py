@@ -18,20 +18,24 @@ def change(s, before, after):
     assert s.count(before)==1, before
     return s.replace(before,after)
 
-def prepare():
+def prepare(source=None):
     WORK.mkdir(exist_ok=True)
     header = (SRC/'ChargeContract.h').read_text()
     key = 'static inline int sm8750_contract_receive('
     header = change(header, key,
         'static unsigned route_change(Sm8750ChargeContract *, unsigned);\n'
-        'static int commit_selected(Sm8750ChargeContract *, uint64_t);\n'+key)
+        'static int commit_selected(Sm8750ChargeContract *, uint64_t);\n'
+        'static int drain_status(Sm8750ChargeContract *, unsigned);\n'+key)
     key = 'payload = (cci >> 8) & 255u;'
     header = change(header, key, 'cci = route_change(c, cci);\n    '+key)
+    key = 'flags = sm8750_contract_u32(message); rdo = sm8750_contract_u32(message + 4);'
+    header = change(header, key, key+'\n        if (drain_status(c, flags)) return 1;')
     header = change(header, 'sm8750_contract_publish(c, now_ms); return 2;', 'return commit_selected(c, now_ms);')
     (WORK/'Y700Contract.h').write_text(header)
     run('clang','-target','arm64e-apple-ios26.0','-O2','-ffreestanding',
         '-mbranch-protection=pac-ret+b-key','-mno-red-zone','-ffixed-x18','-fno-jump-tables',
-        '-Wall','-Wextra','-Werror','-I',WORK,'-c',HERE/'dual.c','-o',POWER/'Y700Dual.o')
+        '-Wall','-Wextra','-Werror','-Wno-incompatible-sysroot',
+        '-I',WORK,'-c',source or HERE/'dual.c','-o',POWER/'Y700Dual.o')
 
 def commands(b):
     p=32
